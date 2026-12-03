@@ -2,289 +2,955 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FTT Execution Desk — Chaitu Playbook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>FTT Execution Desk — Chaitu Master Playbook</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0b1120">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <style>
     :root {
-      --bg-primary: #0b1120;
+      --bg-primary: #070c18;
+      --bg-surface: #0f172a;
       --bg-card: #131d31;
-      --bg-card-hover: #1a2744;
-      --border: #223354;
-      --accent-green: #10b981;
-      --accent-red: #ef4444;
-      --accent-amber: #f59e0b;
-      --accent-blue: #3b82f6;
+      --bg-card-alt: #18253e;
+      --border: #233554;
+      --border-bright: #334e7c;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --purple: #a78bfa;
       --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background-color: var(--bg-primary); color: var(--text-main); min-height: 100vh; padding-bottom: 90px; }
-    
-    /* Sticky Header */
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg-primary); color: var(--text-main); min-height: 100vh; padding-bottom: 84px; line-height: 1.5; }
+
+    /* Sticky Top Command Bar */
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(7, 12, 24, 0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 10px 14px;
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .logo { font-size: 1rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-    .clock-box { font-size: 0.85rem; background: var(--bg-card); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); }
-    
-    .command-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.8rem;
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; letter-spacing: 0.2px; }
+    .brand-tag { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .clock-pill {
+      display: flex; align-items: center; gap: 8px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: 0.78rem; font-weight: 600;
     }
-    .cmd-badge {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
-      display: flex; justify-content: space-between; align-items: center;
+    .dst-btn {
+      background: var(--bg-card-alt); color: var(--amber); border: 1px solid rgba(245,158,11,0.4);
+      border-radius: 12px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
     }
-    .cmd-badge.active-green { border-color: var(--accent-green); background: rgba(16, 185, 129, 0.1); }
-    .cmd-badge.active-red { border-color: var(--accent-red); background: rgba(239, 68, 68, 0.1); }
+    .status-strip { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+    .stat-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem;
+    }
+    .stat-box.open { border-color: var(--green); background: var(--green-bg); }
+    .stat-box.closed { border-color: var(--amber); background: var(--amber-bg); }
+    .stat-box.danger { border-color: var(--red); background: var(--red-bg); }
+    .mini-ctrl { display: flex; align-items: center; gap: 5px; }
+    .mini-ctrl button {
+      width: 20px; height: 20px; border-radius: 5px; border: 1px solid var(--border-bright);
+      background: var(--bg-surface); color: var(--text-main); font-weight: 700; cursor: pointer; line-height: 1;
+    }
 
-    /* Session Bot Banner */
-    .session-bot-banner {
-      margin: 12px 16px; background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid var(--accent-blue); border-radius: 12px; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center;
+    /* Session Bot Strip */
+    .bot-bar {
+      margin: 10px 14px 0; background: linear-gradient(135deg, #111c33, #0c1426);
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .bot-title { font-size: 0.85rem; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 6px; }
+    .bot-msg { font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; }
+    .bot-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border-bright); background: var(--bg-card-alt); color: var(--text-main);
+      padding: 6px 11px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn-green { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-red { background: #dc2626; border-color: #ef4444; color: #fff; }
+
+    /* Container & Tabs */
+    .container { max-width: 1200px; margin: 0 auto; padding: 14px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .sub-note { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Filter Pills */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-sub); font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+
+    /* Eye-Catcher Setup Cards */
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .setup-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s;
+    }
+    .setup-card:hover { border-color: var(--border-bright); }
+    .setup-header {
+      padding: 12px 14px; background: var(--bg-card-alt); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .setup-num {
+      display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+    }
+    .tag-core { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+    .tag-flow { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
+    .tag-adv { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+    .setup-title { font-size: 1rem; font-weight: 800; color: var(--text-main); }
+    .wr-badge {
+      background: var(--bg-primary); border: 1px solid var(--border-bright); color: var(--green);
+      font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap;
     }
 
-    /* Tabs Content */
-    .tab-content { display: none; padding: 16px; }
-    .tab-content.active { display: block; }
-    
-    h2 { font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    
-    /* Cards & Gallery Grid */
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; margin-bottom: 16px;
+    .setup-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .summary-callout {
+      background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--blue);
+      padding: 8px 10px; border-radius: 0 8px 8px 0; font-size: 0.82rem; color: var(--text-sub);
     }
-    .grid-gallery {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+    .rule-matrix { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .rule-row {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; font-size: 0.78rem;
     }
-    .gallery-thumb {
-      background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px;
-      overflow: hidden; cursor: pointer; transition: transform 0.2s;
-    }
-    .gallery-thumb:hover { transform: scale(1.03); border-color: var(--accent-blue); }
-    .gallery-thumb img { width: 100%; height: 110px; object-fit: cover; }
-    .gallery-thumb .thumb-title { font-size: 0.75px; padding: 6px; color: var(--text-muted); text-align: center; }
+    .rule-label { font-weight: 800; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.4px; display: block; margin-bottom: 2px; }
+    .lbl-ctx { color: var(--purple); }
+    .lbl-ent { color: var(--green); }
+    .lbl-sl { color: var(--red); }
+    .lbl-tp { color: var(--blue); }
+    .lbl-mrisk { color: var(--amber); }
 
-    /* Bottom Nav */
+    .skip-box {
+      background: var(--red-bg); border: 1px solid rgba(239,68,68,0.35); border-radius: 8px;
+      padding: 7px 10px; font-size: 0.76rem; color: #fecaca;
+    }
+
+    /* Original Chart Pair Strip inside Setup Card */
+    .chart-pair-box { border-top: 1px solid var(--border); padding-top: 10px; margin-top: auto; }
+    .chart-pair-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chart-slot {
+      position: relative; background: #050811; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; cursor: pointer; aspect-ratio: 16 / 10;
+    }
+    .chart-slot:hover { border-color: var(--blue); }
+    .chart-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .chart-slot-cap {
+      position: absolute; bottom: 0; left: 0; right: 0; background: rgba(7,12,24,0.85);
+      font-size: 0.66rem; font-weight: 700; padding: 3px 6px; color: var(--text-main); text-align: center;
+    }
+
+    /* Pre & Post Trade Guide Cards */
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 18px; }
+    .guide-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .guide-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .guide-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .guide-list li {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 0.8rem; color: var(--text-sub);
+    }
+    .guide-list li strong { color: var(--text-main); }
+
+    /* Full 57 Charts Archive */
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .archive-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+    }
+    .archive-item:hover { border-color: var(--blue); transform: translateY(-2px); transition: 0.15s; }
+    .archive-item img { width: 100%; height: 120px; object-fit: cover; background: #050811; }
+    .archive-meta { padding: 7px 8px; }
+    .archive-num { font-size: 0.72rem; font-weight: 800; color: var(--blue); }
+    .archive-file { font-size: 0.65rem; color: var(--text-muted); word-break: break-all; margin-top: 2px; }
+
+    /* Session Checklist */
+    .session-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .sess-btn {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 6px; text-align: center; cursor: pointer; color: var(--text-sub);
+    }
+    .sess-btn.active { border-color: var(--green); background: var(--green-bg); color: var(--text-main); }
+    .sess-btn .s-name { font-size: 0.78rem; font-weight: 800; display: block; }
+    .sess-btn .s-time { font-size: 0.66rem; color: var(--text-muted); display: block; }
+    .sess-btn .s-count { font-size: 0.65rem; color: var(--blue); font-weight: 700; margin-top: 2px; display: block; }
+
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 10px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+    }
+    .chk-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); }
+    .chk-item.done { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.06); }
+    .chk-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+    .chk-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Breaking News & Economic Calendar */
+    .news-alert-banner {
+      background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(245,158,11,0.12));
+      border: 1px solid var(--red); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .news-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .news-card.red-folder { border-left: 4px solid var(--red); }
+    .news-card.amber-folder { border-left: 4px solid var(--amber); }
+    .news-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .impact-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+    .imp-high { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+    .imp-med { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+    .news-headline { font-size: 0.9rem; font-weight: 800; margin-bottom: 4px; }
+    .news-detail { font-size: 0.78rem; color: var(--text-sub); }
+    .news-bias { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.74rem; color: var(--blue); font-weight: 600; }
+
+    /* Calculator */
+    .calc-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; max-width: 650px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; background: var(--bg-surface); border: 1px solid var(--border-bright);
+      color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 0.85rem;
+    }
+    .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+    .res-tile { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .res-tile span { font-size: 0.7rem; color: var(--text-muted); display: block; }
+    .res-tile strong { font-size: 1rem; color: var(--text-main); margin-top: 2px; display: block; }
+
+    /* Bottom Navigation */
     nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+      background: rgba(7, 12, 24, 0.97); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px;
     }
     .nav-btn {
-      background: none; border: none; color: var(--text-muted); font-size: 0.75rem;
-      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+      background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
-    .nav-btn.active { color: var(--accent-blue); font-weight: 600; }
+    .nav-btn span.ico { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--blue); }
 
-    /* Lightbox Modal */
+    /* Fullscreen Lightbox */
     #lightbox {
-      display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.9);
-      justify-content: center; align-items: center; padding: 20px;
+      display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.94);
+      flex-direction: column; justify-content: center; align-items: center; padding: 16px;
     }
-    #lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; border: 1px solid var(--border); }
-    #lightbox .close-lb { position: absolute; top: 20px; right: 20px; background: var(--accent-red); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    #lightbox img { max-width: 96vw; max-height: 78vh; border-radius: 10px; border: 1px solid var(--border-bright); }
+    .lb-bar {
+      display: flex; align-items: center; gap: 12px; margin-top: 12px; background: var(--bg-card);
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    #lbCaption { font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Top Command Bar -->
   <header>
-    <div class="header-top">
-      <div class="logo">⚡ FTT Chaitu Desk</div>
-      <div class="clock-box" id="istClock">00:00:00 IST</div>
+    <div class="top-row">
+      <div class="brand">⚡ FTT Execution Desk <span class="brand-tag">CHAITU MASTER PLAYBOOK</span></div>
+      <div class="clock-pill">
+        <span id="istClock">00:00:00 IST</span>
+        <button class="dst-btn" id="dstToggle" onclick="toggleDst()">Winter (STD)</button>
+      </div>
     </div>
-    <div class="command-grid">
-      <div class="cmd-badge active-green" id="sessionBadge"><span>Session: NY / NYSE</span><span>🟢</span></div>
-      <div class="cmd-badge"><span>Losses Today</span><span>0 / 2</span></div>
+    <div class="status-strip">
+      <div class="stat-box open" id="sessionStatusBox">
+        <span id="sessionStatusText">Session: Checking...</span>
+        <span id="sessionStatusIcon">🟢</span>
+      </div>
+      <div class="stat-box" id="lossBox">
+        <span>Losses: <strong id="lossCount">0</strong>/2</span>
+        <div class="mini-ctrl">
+          <button onclick="adjCounter('losses', -1)">-</button>
+          <button onclick="adjCounter('losses', 1)">+</button>
+        </div>
+      </div>
+      <div class="stat-box" id="tradeBox">
+        <span>Trades: <strong id="tradeCount">0</strong>/2</span>
+        <div class="mini-ctrl">
+          <button onclick="adjCounter('trades', -1)">-</button>
+          <button onclick="adjCounter('trades', 1)">+</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Session Bot Banner -->
-  <div class="session-bot-banner">
+  <!-- Session Bot Strip -->
+  <div class="bot-bar">
     <div>
-      <div style="font-weight:600; font-size:0.9rem; color:var(--accent-blue);">Session Bot 🤖</div>
-      <div style="font-size:0.75rem; color:var(--text-muted);">New York & NYSE Prime 2-Hour Open Active.</div>
+      <div class="bot-title">🤖 Session Bot & News Shield <span id="newsShieldBadge" style="font-size:0.7rem; background:var(--green-bg); color:var(--green); padding:2px 6px; border-radius:5px;">CLEAR</span></div>
+      <div class="bot-msg" id="botLiveMsg">Only execute inside the First 2 Hours of high-volume opens with ≥20–30 pips Clean Range.</div>
     </div>
-    <button onclick="enableAlerts()" style="background:var(--accent-blue); color:white; border:none; padding:6px 12px; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer;">Browser Alerts</button>
+    <div class="bot-actions">
+      <button class="btn" onclick="resetDay()">Reset Day</button>
+      <button class="btn btn-primary" onclick="enableBrowserAlerts()">Enable Alerts</button>
+    </div>
   </div>
 
-  <!-- TAB 1: PLAYBOOK -->
-  <div id="tab-playbook" class="tab-content active">
-    <h2>📘 Chaitu Setup Playbook (Original Charts)</h2>
-    <div class="card">
-      <h3 style="color:var(--accent-green); margin-bottom:8px;">Breakout Family (Big Body & Small Body)</h3>
-      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Rule: Wait for 15M/30M candle close outside level with ≥70% body. Enter BOPCH (Break of Previous Candle High) on next candle.</p>
-      <div class="grid-gallery">
-        <div class="gallery-thumb" onclick="openLb('./CHAITU SETUPS/photo_1_2026-12-02_17-34-49.jpg')">
-          <img src="./CHAITU SETUPS/photo_1_2026-12-02_17-34-49.jpg" alt="Setup Chart">
-          <div class="thumb-title">Breakout 1</div>
-        </div>
-        <div class="gallery-thumb" onclick="openLb('./CHAITU SETUPS/photo_2_2026-12-02_17-34-49.jpg')">
-          <img src="./CHAITU SETUPS/photo_2_2026-12-02_17-34-49.jpg" alt="Setup Chart">
-          <div class="thumb-title">Breakout 2</div>
+  <main class="container">
+
+    <!-- TAB 1: MASTER PLAYBOOK (ALL 8 SETUPS + PRE/POST GUIDES) -->
+    <section id="tab-playbook" class="tab-pane active">
+      <div class="section-head">
+        <div>
+          <h2>📘 Chaitu Master Setup Playbook (All 8 Setups)</h2>
+          <div class="sub-note">Consolidated from The Master Trading Playbook, Telegram FTT Rules & Original Chart Archive. Tap any chart to zoom.</div>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h3 style="color:var(--accent-amber); margin-bottom:8px;">Pullback & Retest Family</h3>
-      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Rule: Discounted pullback to support/resistance key level, respecting previous swing extremes with clean left traffic.</p>
-      <div class="grid-gallery">
-        <div class="gallery-thumb" onclick="openLb('./CHAITU SETUPS/photo_3_2026-12-02_17-34-49.jpg')">
-          <img src="./CHAITU SETUPS/photo_3_2026-12-02_17-34-49.jpg" alt="Setup Chart">
-          <div class="thumb-title">Pullback 1</div>
+      <div class="filter-row">
+        <button class="pill active" onclick="filterSetups('all', this)">All 8 Setups</button>
+        <button class="pill" onclick="filterSetups('core', this)">Tier 1: Core Setups (85–90% WR)</button>
+        <button class="pill" onclick="filterSetups('flow', this)">Tier 2: MTF & Flow Setups</button>
+        <button class="pill" onclick="filterSetups('adv', this)">Tier 3: Session-Open Impulse</button>
+      </div>
+
+      <div class="setup-grid" id="setupCardsContainer"></div>
+
+      <!-- Pre-Trade & Post-Trade Master Protocol -->
+      <div class="section-head" style="margin-top:26px;">
+        <div>
+          <h2>🛡️ Pre-Trade & Post-Trade Execution Protocol</h2>
+          <div class="sub-note">Section 1, 2 & 4 Prop-Firm Rules (The5ers / MFFP Visible Stop-Loss & Daily Guardrails)</div>
         </div>
-        <div class="gallery-thumb" onclick="openLb('./CHAITU SETUPS/photo_4_2026-12-02_17-34-49.jpg')">
-          <img src="./CHAITU SETUPS/photo_4_2026-12-02_17-34-49.jpg" alt="Setup Chart">
-          <div class="thumb-title">Pullback 2</div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3 style="color:var(--blue);">1️⃣ Section 1: Pre-Trade Environment</h3>
+          <ul class="guide-list">
+            <li><strong>First 2-Hour Window Only:</strong> Trade strictly inside the first 2 hours of high-volume session opens. Outside these windows, stand down.</li>
+            <li><strong>Session Opens (IST):</strong> Asian <strong>5:30 AM</strong> • London <strong>1:30 PM</strong> (12:30 PM after Mar 29) • NY <strong>5:30 PM</strong> • NYSE Power Hour <strong>7:00 PM</strong>.</li>
+            <li><strong>Red-Folder News Filter:</strong> Hard blackout <strong>15 minutes before and 15 minutes after</strong> high-impact news releases.</li>
+            <li><strong>Playbook Mandate:</strong> If live structure does not match one of the 8 setups above, <strong>No Setup = No Trade</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3 style="color:var(--amber);">2️⃣ Section 2: Technical Range Rules</h3>
+          <ul class="guide-list">
+            <li><strong>Clean Range Minimum (20–30+ Pips):</strong> Look left on 15M/30M—you must see at least 20–30 pips of clean traffic without multiple wick rejections.</li>
+            <li><strong>The "Range of Death" (&lt; 50 Pips):</strong> Avoid tight, choppy consolidations smaller than 50 pips so you don't get chopped up in fakeouts.</li>
+            <li><strong>Wick Fill Fuel (15–20+ Pips):</strong> For 4H Wick Fill setups, the preceding 4H wick should measure at least 15–20+ pips.</li>
+            <li><strong>4H Opening Trap Check:</strong> If a new 4H candle opens and drops straight down without forming a top wick first, that drop is likely just the bottom wick before a bullish flip.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3 style="color:var(--green);">3️⃣ Section 4: Strict Post-Trade Rules</h3>
+          <ul class="guide-list">
+            <li><strong>The "Two-Loss" Stop:</strong> If <strong>2 full stop-losses</strong> are hit in one day, close your charts immediately to prevent revenge trading.</li>
+            <li><strong>Payout Protection (1–2% Target):</strong> Once your daily profit target (1–2%) is reached, lock in gains and close the platform.</li>
+            <li><strong>FTT M.Risk & Runner Rule:</strong> Cut <strong>75% off</strong> if entry candle reflips (100% cut if own low/high breaks). Move SL to <strong>BE at +10–15 pips</strong>, secure <strong>90% at 25–30 pips</strong>, leave 10% runner.</li>
+            <li><strong>Good Loss vs. Bad Loss Journal:</strong> Log setup name, entry time, Clean Range (Y/N), and classify every loss as Good (rules followed) or Bad (FOMO/over-risk).</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- TAB 2: ALL 57 CHARTS GALLERY -->
-  <div id="tab-gallery" class="tab-content">
-    <h2>📂 Complete Chaitu Setups Archive (57 Charts)</h2>
-    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Tap any thumbnail to view in full screen.</p>
-    <div class="grid-gallery" id="fullGallery">
-      <!-- Populated via script -->
-    </div>
-  </div>
-
-  <!-- TAB 3: CHECKLIST -->
-  <div id="tab-checklist" class="tab-content">
-    <h2>📋 FTT Session Checklist</h2>
-    <div class="card">
-      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:0.9rem;">
-        <input type="checkbox" style="width:18px; height:18px;"> 4H Directional Bias & Unfilled Wicks Marked
-      </label>
-      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:0.9rem;">
-        <input type="checkbox" style="width:18px; height:18px;"> 1H Trend Alignment Confirmed
-      </label>
-      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:0.9rem;">
-        <input type="checkbox" style="width:18px; height:18px;"> Clean Range ≥ 20–30 Pips Ahead
-      </label>
-      <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem;">
-        <input type="checkbox" style="width:18px; height:18px;"> High-Volume Session Open Window (First 2 Hours)
-      </label>
-    </div>
-  </div>
-
-  <!-- TAB 4: NEWS -->
-  <div id="tab-news" class="tab-content">
-    <h2>📰 Today's Intelligence (Dec 3, 2026)</h2>
-    <div class="card">
-      <div style="font-weight:600; margin-bottom:4px;">🔴 7:00 PM IST — US Initial Jobless Claims</div>
-      <div style="font-size:0.8rem; color:var(--accent-red);">±15 Min Blackout Active — Stand Down</div>
-    </div>
-    <div class="card">
-      <div style="font-weight:600; margin-bottom:4px;">🔴 8:30 PM IST — ISM Services PMI & Factory Orders</div>
-      <div style="font-size:0.8rem; color:var(--accent-red);">±15 Min Blackout Active — Stand Down</div>
-    </div>
-  </div>
-
-  <!-- TAB 5: CALCULATOR -->
-  <div id="tab-calc" class="tab-content">
-    <h2>🧮 FTT Position & M.Risk Calculator</h2>
-    <div class="card">
-      <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; color:var(--text-muted);">Instrument:</label>
-        <select id="calcAsset" style="width:100%; padding:8px; background:var(--bg-primary); color:white; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
-          <option value="XAUUSD">Gold Spot (XAUUSD — Pips / $0.10)</option>
-          <option value="MGC">Micro Gold (MGC — $10/pt)</option>
-          <option value="MNQ">Micro Nasdaq (MNQ — $2/pt)</option>
-        </select>
+    <!-- TAB 2: COMPLETE 57 CHARTS ARCHIVE -->
+    <section id="tab-gallery" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <h2>📂 Complete Chaitu Setups Archive (<span id="chartCountBadge">57</span> / 57 Charts)</h2>
+          <div class="sub-note">All 57 original charts from <code>./CHAITU SETUPS/</code>. Search by number or filename, and tap any chart for full-screen zoom.</div>
+        </div>
+        <input type="text" id="chartSearch" oninput="renderFullGallery()" placeholder="Search chart # or filename..." style="background:var(--bg-card); border:1px solid var(--border-bright); color:var(--text-main); padding:7px 12px; border-radius:8px; font-size:0.8rem; min-width:210px;">
       </div>
-      <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; color:var(--text-muted);">Stop Loss Distance (Points/Pips):</label>
-        <input type="number" id="calcSl" value="25" style="width:100%; padding:8px; background:var(--bg-primary); color:white; border:1px solid var(--border); border-radius:6px; margin-top:4px;">
+      <div class="archive-grid" id="fullGalleryGrid"></div>
+    </section>
+
+    <!-- TAB 3: SESSION-BASED CHECKLIST -->
+    <section id="tab-checklist" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <h2>📋 Session-Based Pre-Trade Checklist</h2>
+          <div class="sub-note">Tracks how many times each session checklist is opened today and enforces FTT rules per session.</div>
+        </div>
+        <button class="btn" onclick="resetCurrentSessionChecks()">Clear Session Ticks</button>
       </div>
-      <button onclick="calculateRisk()" style="width:100%; padding:10px; background:var(--accent-blue); color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Calculate M.Risk Splits</button>
-      <div id="calcOutput" style="margin-top:12px; font-size:0.85rem; color:var(--text-muted);"></div>
+
+      <div class="session-tabs" id="sessionSelector"></div>
+      <div id="checklistItemsContainer"></div>
+    </section>
+
+    <!-- TAB 4: BREAKING NEWS & ECONOMIC CALENDAR -->
+    <section id="tab-news" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <h2>📰 Breaking Market News & Economic Calendar (Dec 3, 2026)</h2>
+          <div class="sub-note">Live macro catalysts, Red-Folder blackout windows, and Gold (XAUUSD / MGC) & Nasdaq (MNQ) impact.</div>
+        </div>
+      </div>
+
+      <div class="news-alert-banner">
+        <div style="font-weight:800; color:#fca5a5; font-size:0.92rem;">🚨 HIGH-VOLATILITY WATCH: US Data Cluster + Senate Hearing Ahead of Friday NFP</div>
+        <div style="font-size:0.8rem; color:var(--text-sub); margin-top:4px;">
+          • <strong>Spot Gold (XAUUSD):</strong> Trading near <strong>$3,677–$3,680</strong> (+0.5% to +0.9%), holding above the $3,635 pivot after soft ADP payrolls (76K vs 80K est.), while capped below $3,700 resistance by DXY at a 21-month high (~105) and 10Y yields above 5.04%.<br>
+          • <strong>US Equities / MNQ:</strong> Money rotating out of chipmakers into broader stocks ahead of Nvidia CEO Jensen Huang's Senate Banking Committee testimony and ISM Services PMI.
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsFeedContainer"></div>
+    </section>
+
+    <!-- TAB 5: M.RISK & POSITION CALCULATOR -->
+    <section id="tab-calc" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <h2>🧮 FTT M.Risk, Stop-Loss & Runner Calculator</h2>
+          <div class="sub-note">Exact FTT sizing for XAUUSD, MGC ($10/pt, max 25pt SL), and MNQ ($2/pt, max 125pt SL).</div>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <div class="form-grid">
+          <div class="field">
+            <label>Instrument</label>
+            <select id="calcAsset" onchange="calculateRisk()">
+              <option value="MGC">MGC Micro Gold ($10 / pt — Max 25 pt SL)</option>
+              <option value="MNQ">MNQ Micro Nasdaq ($2 / pt — Max 125 pt SL)</option>
+              <option value="XAUUSD">XAUUSD Spot Gold ($10 / pip @ 1.0 lot)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>1R Max Risk ($ USD)</label>
+            <input type="number" id="calcRiskUsd" value="250" oninput="calculateRisk()">
+          </div>
+          <div class="field">
+            <label>Stop-Loss Distance (Points / Pips)</label>
+            <input type="number" id="calcSlPts" value="20" oninput="calculateRisk()">
+          </div>
+        </div>
+        <div id="calcWarning" style="font-size:0.78rem; color:var(--amber); margin-bottom:8px;"></div>
+        <div class="calc-results" id="calcResults"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" onclick="if(event.target===this) closeLb()">
+    <img id="lbImg" src="" alt="Full Chart View">
+    <div class="lb-bar">
+      <button class="btn" onclick="stepLb(-1)">◀ Prev</button>
+      <span id="lbCaption">Chart #1</span>
+      <button class="btn" onclick="stepLb(1)">Next ▶</button>
+      <button class="btn btn-red" onclick="closeLb()">Close ✕</button>
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox">
-    <button class="close-lb" onclick="closeLb()">Close ✕</button>
-    <img id="lbImg" src="" alt="Zoomed Chart">
-  </div>
-
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('playbook', this)"><span>📘</span>Playbook</button>
-    <button class="nav-btn" onclick="switchTab('gallery', this)"><span>📂</span>57 Charts</button>
-    <button class="nav-btn" onclick="switchTab('checklist', this)"><span>📋</span>Checklist</button>
-    <button class="nav-btn" onclick="switchTab('news', this)"><span>📰</span>News</button>
-    <button class="nav-btn" onclick="switchTab('calc', this)"><span>🧮</span>M.Risk</button>
+    <button class="nav-btn active" onclick="switchTab('playbook', this)"><span class="ico">📘</span>Playbook (8)</button>
+    <button class="nav-btn" onclick="switchTab('gallery', this)"><span class="ico">📂</span>57 Charts</button>
+    <button class="nav-btn" onclick="switchTab('checklist', this)"><span class="ico">📋</span>Checklist</button>
+    <button class="nav-btn" onclick="switchTab('news', this)"><span class="ico">📰</span>News</button>
+    <button class="nav-btn" onclick="switchTab('calc', this)"><span class="ico">🧮</span>M.Risk</button>
   </nav>
 
   <script>
-    // Tab Switching
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabId).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    // Lightbox
-    function openLb(src) {
-      document.getElementById('lbImg').src = src;
-      document.getElementById('lightbox').style.display = 'flex';
-    }
-    function closeLb() {
-      document.getElementById('lightbox').style.display = 'none';
-    }
-
-    // Live Clock
-    setInterval(() => {
-      const now = new Date();
-      const istTime = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000));
-      document.getElementById('istClock').innerText = istTime.toTimeString().split(' ')[0] + ' IST';
-    }, 1000);
-
-    // Populate 57 Gallery
-    const galleryContainer = document.getElementById('fullGallery');
-    const samplePhotos = [
-      "photo_2026-12-02_17-38-48.jpg", "photo_6_2026-12-02_17-35-06.jpg", "photo_8_2026-12-02_17-39-23.jpg",
-      "photo_2026-12-02_17-38-30.jpg", "photo_6_2026-12-02_17-39-23.jpg", "photo_2_2026-12-02_17-35-20.jpg",
-      "photo_1_2026-12-02_17-34-49.jpg", "photo_3_2026-12-02_17-34-49.jpg", "photo_4_2026-12-02_17-39-23.jpg"
+    // 1. Exact 57 Original Filenames from CHAITU SETUPS-1-001.zip
+    const ALL_57_CHARTS = [
+      "photo_1_2026-12-02_17-34-38.jpg", "photo_2_2026-12-02_17-34-38.jpg", "photo_3_2026-12-02_17-34-38.jpg",
+      "photo_4_2026-12-02_17-34-38.jpg", "photo_5_2026-12-02_17-34-38.jpg", "photo_6_2026-12-02_17-34-38.jpg",
+      "photo_7_2026-12-02_17-34-38.jpg", "photo_8_2026-12-02_17-34-38.jpg", "photo_9_2026-12-02_17-34-39.jpg",
+      "photo_10_2026-12-02_17-34-39.jpg", "photo_1_2026-12-02_17-34-49.jpg", "photo_2_2026-12-02_17-34-49.jpg",
+      "photo_3_2026-12-02_17-34-49.jpg", "photo_4_2026-12-02_17-34-49.jpg", "photo_5_2026-12-02_17-34-49.jpg",
+      "photo_6_2026-12-02_17-34-49.jpg", "photo_7_2026-12-02_17-34-49.jpg", "photo_8_2026-12-02_17-34-49.jpg",
+      "photo_9_2026-12-02_17-34-49.jpg", "photo_10_2026-12-02_17-34-49.jpg", "photo_1_2026-12-02_17-34-58.jpg",
+      "photo_2_2026-12-02_17-34-58.jpg", "photo_3_2026-12-02_17-34-58.jpg", "photo_4_2026-12-02_17-34-58.jpg",
+      "photo_5_2026-12-02_17-34-58.jpg", "photo_6_2026-12-02_17-34-58.jpg", "photo_7_2026-12-02_17-34-58.jpg",
+      "photo_8_2026-12-02_17-34-58.jpg", "photo_1_2026-12-02_17-35-06.jpg", "photo_2_2026-12-02_17-35-06.jpg",
+      "photo_3_2026-12-02_17-35-06.jpg", "photo_4_2026-12-02_17-35-06.jpg", "photo_5_2026-12-02_17-35-06.jpg",
+      "photo_6_2026-12-02_17-35-06.jpg", "photo_7_2026-12-02_17-35-06.jpg", "photo_8_2026-12-02_17-35-06.jpg",
+      "photo_9_2026-12-02_17-35-06.jpg", "photo_1_2026-12-02_17-35-20.jpg", "photo_2_2026-12-02_17-35-20.jpg",
+      "photo_3_2026-12-02_17-35-20.jpg", "photo_4_2026-12-02_17-35-20.jpg", "photo_2026-12-02_17-38-10.jpg",
+      "photo_2026-12-02_17-38-24.jpg", "photo_2026-12-02_17-38-30.jpg", "photo_2026-12-02_17-38-39.jpg",
+      "photo_2026-12-02_17-38-43.jpg", "photo_2026-12-02_17-38-48.jpg", "photo_2026-12-02_17-38-56.jpg",
+      "photo_2026-12-02_17-39-00.jpg", "photo_2026-12-02_17-39-06.jpg", "photo_2026-12-02_17-39-10.jpg",
+      "photo_3_2026-12-02_17-39-23.jpg", "photo_4_2026-12-02_17-39-23.jpg", "photo_5_2026-12-02_17-39-23.jpg",
+      "photo_6_2026-12-02_17-39-23.jpg", "photo_7_2026-12-02_17-39-23.jpg", "photo_8_2026-12-02_17-39-23.jpg"
     ];
-    samplePhotos.forEach((filename, idx) => {
-      const div = document.createElement('div');
-      div.className = 'gallery-thumb';
-      div.innerHTML = `<img src="./CHAITU SETUPS/${filename}" loading="lazy" alt="Chart"><div class="thumb-title">Chart #${idx+1}</div>`;
-      div.onclick = () => openLb(`./CHAITU SETUPS/${filename}`);
-      galleryContainer.appendChild(div);
-    });
 
-    function enableAlerts() {
-      alert('Session Bot browser alerts enabled successfully.');
+    // 2. Complete 8 FTT Playbook Setups (Synced with Master Trading Playbook + Chaitu Rules)
+    const SETUPS_DATA = [
+      {
+        id: "S1", num: "Setup #1 • Tier 1", cat: "core", badgeClass: "tag-core",
+        title: "The A+ Setup (Breakout + Pause Candle)",
+        wr: "85% Win Rate",
+        hook: "Price breaks cleanly out of a range, prints a small pause candle strictly OUTSIDE the broken level (respecting prior candle lows/highs), then launches on a Buy/Sell Stop.",
+        context: "15M/30M breakout above Resistance or below Support with ≥20–30 pips of Clean Range ahead and aligned 4H/1H bias.",
+        entry: "Wait for breakout close → next candle forms a small body / wick pause strictly outside the level → place Buy Stop at pause high (or Sell Stop at pause low). Cancel if unfilled in last 3 minutes.",
+        sl: "Placed strictly below the pause/entry candle low (for longs) or above pause/entry candle high (for shorts).",
+        tp: "Secure 90% at 25–30 pips / Clean Range edge; leave 10% runner. Move SL to BE at +10–15 pips.",
+        mrisk: "Cut 75% off immediately if entry candle reflips against you; cut 100% if own low/high breaks.",
+        skip: "SKIP if the pause candle closes back INSIDE the broken range (that invalidates A+ and turns it into a Fakeout).",
+        charts: [
+          { file: "photo_1_2026-12-02_17-34-38.jpg", label: "A+ Bullish / Bearish Diagram" },
+          { file: "photo_2_2026-12-02_17-34-38.jpg", label: "Breakout Buy 4 (A+) Example" }
+        ]
+      },
+      {
+        id: "S2", num: "Setup #2 • Tier 1", cat: "core", badgeClass: "tag-core",
+        title: "Breakout Setup (Big Body & Small Body)",
+        wr: "75–80% Win Rate",
+        hook: "Decisive 15M/30M candle closes outside a major range boundary into an unobstructed 20–30+ pip Clean Range.",
+        context: "Consolidation box (avoid choppy boxes < 50 pips 'Range of Death') sitting next to clean left-side traffic or an unfilled 4H wick.",
+        entry: "Wait for candle close outside S/R (≥70% solid body for Big Body, or clean close above R for Small Body) → enter on next candle BOPCH (Break of Previous Candle High) / BOPCL after bottom/top wick forms.",
+        sl: "Below the breakout/entry candle low (longs) or above breakout/entry candle high (shorts).",
+        tp: "Secure 90% at 25–30 pips or 4H Wick Tip; move SL to BE once previous high/low breaks (+10–15 pips).",
+        mrisk: "Entry candle reflip → close 75% immediately; own low/high break → cut full 100%.",
+        skip: "SKIP if breaking straight into multiple left-side wick rejections or against an opposing 4H candle flip.",
+        charts: [
+          { file: "photo_3_2026-12-02_17-34-38.jpg", label: "Breakout Big Body Example" },
+          { file: "photo_4_2026-12-02_17-34-38.jpg", label: "Breakout Small Body Example" }
+        ]
+      },
+      {
+        id: "S3", num: "Setup #3 • Tier 1", cat: "core", badgeClass: "tag-core",
+        title: "Trend Pullback & Discounted Retracement",
+        wr: "85–90% Win Rate",
+        hook: "Highest-probability discounted entry: let price pull back to a key 15M/30M S/R level after an impulse, wait for a solid confirmation close, then ride back to HH/LL.",
+        context: "Established 4H/1H trend printing HH/HL (or LL/LH). Never chase after 4–5 consecutive same-color candles—wait for the pullback.",
+        entry: "Price pulls back to Key S/R → confirmation candle closes firmly in trend direction (body confirmation, never wick-only) → enter on next candle BOPCH / BOPCL.",
+        sl: "Below the pullback swing low / HL (longs) or above swing high / LH (shorts).",
+        tp: "Prior Higher High (HH) or Lower Low (LL) — secure 90% at 25–30 pips, BE at +10–15 pips.",
+        mrisk: "Entry candle reflip → 75% off; own low/high break → cut full.",
+        skip: "SKIP on wick-only rejection without a directional body close, or if opposing zones block the path to HH/LL.",
+        charts: [
+          { file: "photo_5_2026-12-02_17-34-38.jpg", label: "Bullish Flow Pullback Buy" },
+          { file: "photo_6_2026-12-02_17-34-38.jpg", label: "Pullback Confirmation Entry" }
+        ]
+      },
+      {
+        id: "S4", num: "Setup #4 • Tier 2", cat: "flow", badgeClass: "tag-flow",
+        title: "Defended Breakout (Retest Setup)",
+        wr: "80% Win Rate",
+        hook: "Price breaks a key M30/H1 level, pulls back to retest it without re-entering the old range, leaves a 10+ pip rejection wick, and launches.",
+        context: "Post-breakout structure where buyers defend broken Resistance as new Support (or sellers defend broken Support as new Resistance).",
+        entry: "Retest touches broken level and leaves a ≥10-pip rejection wick → enter on close of confirming rejection candle or next candle BOPCH/BOPCL.",
+        sl: "Placed strictly below the retest rejection wick (longs) or above the retest wick (shorts).",
+        tp: "Secure 90% at 25–30 pips / next HTF level; BE at +10–15 pips.",
+        mrisk: "75% off on entry candle reflip; full cut if retest wick low/high is violated.",
+        skip: "SKIP if the retest candle closes back inside the prior range (converts into a Fakeout).",
+        charts: [
+          { file: "photo_7_2026-12-02_17-34-38.jpg", label: "Defended Breakout Buy 6" },
+          { file: "photo_8_2026-12-02_17-34-38.jpg", label: "Defended Breakout Sell 6" }
+        ]
+      },
+      {
+        id: "S5", num: "Setup #5 • Tier 2", cat: "flow", badgeClass: "tag-flow",
+        title: "Fakeout Setup + 4H Wick Fill",
+        wr: "78% Win Rate",
+        hook: "Liquidity trap: price breaks out of S/R, fails to hold outside, slams back inside the range with a strong body close, and fills the opposite side + 4H wick.",
+        context: "Prior 4H candle left a 15–20+ pip unfilled wick; 15M/30M sweeps the opposite boundary and reclaims the range.",
+        entry: "Strong directional candle closes back INSIDE the range → enter on next candle flip / BOPCL (for bearish fakeout) or BOPCH (for bullish fakeout).",
+        sl: "Above the fakeout sweep high (shorts) or below the fakeout sweep low (longs).",
+        tp: "Opposite range boundary & full fill of the 15–20+ pip 4H wick (secure 90% at 25–30p).",
+        mrisk: "75% off on entry candle reflip; full cut if fakeout extreme breaks.",
+        skip: "SKIP if reclaim candle is a weak doji or if there is no unfilled 4H wick fuel.",
+        charts: [
+          { file: "photo_9_2026-12-02_17-34-39.jpg", label: "Bearish Flow Fakeout Sell" },
+          { file: "photo_10_2026-12-02_17-34-39.jpg", label: "Bullish Flow Fakeout Buy" }
+        ]
+      },
+      {
+        id: "S6", num: "Setup #6 • Tier 2", cat: "flow", badgeClass: "tag-flow",
+        title: "15M/30M Breakout / Pullback + 4H Wick & Flip",
+        wr: "80% Win Rate",
+        hook: "Multi-Timeframe correlation: new 4H candle drops first to print a steep bottom wick (creating a clean 15M/30M pullback), then flips bullish to fill the prior 4H wick.",
+        context: "High-volume session open (especially London & NYSE Power Hour) with a 15–20+ pip unfilled wick on the prior 4H candle.",
+        entry: "Wait for 4H steeper bottom wick to form → enter on 15M/30M candle flip (if steep wick gives wide room) or BOPCH (if wick is small).",
+        sl: "Below the 15M/30M pullback swing low / 4H bottom wick.",
+        tp: "Full fill of the prior 4H candle wick (secure 90% at 25–30 pips; BE at +10–15 pips).",
+        mrisk: "75% off if 15M/30M entry candle reflips bearish; full cut on swing low break.",
+        skip: "SKIP Flip entries when the distance between the flip and previous candle high is too tight—use BOPCH instead.",
+        charts: [
+          { file: "photo_1_2026-12-02_17-34-49.jpg", label: "Breakout Buy 3 (Wickfill)" },
+          { file: "photo_2_2026-12-02_17-34-49.jpg", label: "Breakout Sell 3 (Wickfill)" }
+        ]
+      },
+      {
+        id: "S7", num: "Setup #7 • Tier 3", cat: "adv", badgeClass: "tag-adv",
+        title: "Session-Open Impulse Entry (Buy 5 / Sell 5)",
+        wr: "70–75% Win Rate",
+        hook: "High-speed volume play: enter LIVE as price breaks the previous candle high/low (BOPCH/BOPCL) at a major session open WITHOUT waiting for candle close.",
+        context: "Strictly inside First 2 Hours of London (1:30 PM), NY (5:30 PM), or NYSE (7:00 PM IST) with 1H aligned and 30+ pips Clean Range ahead.",
+        entry: "Live break of previous candle high (BOPCH) or low (BOPCL) after initial wick forms—no candle close wait.",
+        sl: "Placed at the low (longs) or high (shorts) of the current impulsive entry candle.",
+        tp: "Secure 90% at 25–30 pips into clean left traffic; move SL to BE at +10–15 pips.",
+        mrisk: "Strict M.Risk: 75% off immediately on entry candle reflip; 100% cut on own low/high break.",
+        skip: "HARD BLOCK outside primary session opens, after dojis/two-sided wicks, or into congested left traffic.",
+        charts: [
+          { file: "photo_3_2026-12-02_17-34-49.jpg", label: "Breakout Impulse Buy 5" },
+          { file: "photo_4_2026-12-02_17-34-49.jpg", label: "Breakout Impulse Sell 5" }
+        ]
+      },
+      {
+        id: "S8", num: "Setup #8 • Tier 3", cat: "adv", badgeClass: "tag-adv",
+        title: "Counter-Trend Structure Shift (Counter Buy / Sell)",
+        wr: "70% Win Rate",
+        hook: "Experienced reversal play: after an extended trend hits major 4H/H1 S/R and stalls, wait for BOTH Resistance and Support to form, then trade the structure break.",
+        context: "Extended bullish/bearish run exhausting at HTF S/R with weakening candle bodies and multiple wick rejections.",
+        entry: "Wait for R and S to form at the extreme → enter on next candle flip / BOPCL below S (Counter Sell) or BOPCH above R (Counter Buy).",
+        sl: "Above the lower-high / entry candle high (Counter Sell) or below higher-low / entry candle low (Counter Buy).",
+        tp: "Quick scalp to opposing range S/R (secure 90% at 25–30 pips; exit before main trend resumes).",
+        mrisk: "75% off on entry candle reflip; cut full if own high/low breaks.",
+        skip: "SKIP trying to short/buy the exact top/bottom wick without waiting for internal S & R structure to form and break.",
+        charts: [
+          { file: "photo_5_2026-12-02_17-34-49.jpg", label: "Bullish Flow Counter Sell" },
+          { file: "photo_6_2026-12-02_17-34-49.jpg", label: "Bearish Flow Counter Buy 1" }
+        ]
+      }
+    ];
+
+    // 3. Session Checklist Definitions
+    const SESSIONS_CFG = [
+      { id: "asian", name: "Asian Open", stdTime: "05:30–07:30 IST", dstTime: "05:30–07:30 IST", startStd: 330, startDst: 330 },
+      { id: "london", name: "London Open", stdTime: "13:30–15:30 IST", dstTime: "12:30–14:30 IST", startStd: 810, startDst: 750 },
+      { id: "ny", name: "NY Open", stdTime: "18:30–20:30 IST", dstTime: "17:30–19:30 IST", startStd: 1110, startDst: 1050 },
+      { id: "nyse", name: "NYSE Power Hr", stdTime: "20:00–22:00 IST", dstTime: "19:00–21:00 IST", startStd: 1200, startDst: 1140 }
+    ];
+
+    const CHECKLIST_TEMPLATE = [
+      { id: "c1", title: "1. First 2-Hour Prime Window Active", sub: "Confirm current IST time is within the first 2 hours of Asian, London, NY, or NYSE Open." },
+      { id: "c2", title: "2. Red-Folder News Shield Clear (±15 Mins)", sub: "Verify no high-impact USD/FOMC/CPI/NFP/ISM release within 15 minutes before or after." },
+      { id: "c3", title: "3. 4H Macro Bias & Wick Fuel (15–20+ Pips)", sub: "Check 4H candle direction, unfilled wicks, and ensure new 4H candle isn't just forming its opening trap wick." },
+      { id: "c4", title: "4. 1H & 15M/30M Structure Aligned", sub: "Confirm 1H supports direction and price is NOT trapped inside a <50-pip 'Range of Death'." },
+      { id: "c5", title: "5. Clean Range ≥ 20–30 Pips Verified on Left", sub: "Look left: confirm unobstructed traffic with zero repeated wick rejections blocking TP." },
+      { id: "c6", title: "6. Exact Playbook Setup Match (#1–#8)", sub: "Confirm exact trigger (Confirmation Close + BOPCH/BOPCL, Pause Outside for A+, or Live Break for Impulse)." },
+      { id: "c7", title: "7. Visible Prop-Firm SL & M.Risk Plan Set", sub: "Hard SL placed in platform (MGC ≤25 pts / MNQ ≤125 pts). Ready to cut 75% on reflip & move BE at +10–15p." }
+    ];
+
+    // 4. Breaking News & Dec 3, 2026 IST Calendar
+    const NEWS_ITEMS = [
+      {
+        time: "07:00 PM IST (8:30 AM ET)", impact: "RED FOLDER • HIGH", cls: "red-folder", impCls: "imp-high",
+        headline: "US Initial Jobless Claims & Continuing Claims",
+        detail: "Forecast: 188K–195K vs Previous: 189K (Continuing: 1,697K). First major labor read before Friday's November NFP report.",
+        bias: "Gold / MNQ Impact: Lower claims (<185K) lifts DXY (>105) & pressures XAUUSD toward $3,635 pivot; higher claims (>198K) fuels Gold push toward $3,703."
+      },
+      {
+        time: "08:15 PM IST (9:45 AM ET)", impact: "AMBER • MEDIUM", cls: "amber-folder", impCls: "imp-med",
+        headline: "US S&P Global Services & Composite PMI (Final)",
+        detail: "Services PMI Forecast: 54.7 (Prev: 54.7) | Composite PMI Forecast: 54.6. Tracks private-sector expansion above 50.0.",
+        bias: "Gold / MNQ Impact: Steady >54.5 reinforces Dec 9 Fed rate-hike pricing (91% odds); surprise dip boosts MNQ & Gold."
+      },
+      {
+        time: "08:30 PM IST (10:00 AM ET)", impact: "RED FOLDER • HIGH", cls: "red-folder", impCls: "imp-high",
+        headline: "ISM Services PMI, Factory Orders & Nvidia CEO Senate Testimony",
+        detail: "ISM Services Consensus: 54.5 (Prices Paid Prev: 73.0) | Factory Orders: +0.4% vs +1.8% prev | Jensen Huang testifies before Senate Banking Committee.",
+        bias: "Gold / MNQ Impact: Double catalyst at 8:30 PM IST—expect sharp MNQ & Gold whipsaws. Enforce strict ±15m blackout (8:15–8:45 PM IST)."
+      },
+      {
+        time: "LIVE MACRO DRIVER • XAUUSD", impact: "BREAKING BRIEF", cls: "amber-folder", impCls: "imp-med",
+        headline: "Spot Gold Holds $3,677–$3,680 Above $3,635 Pivot; DXY at 21-Month High",
+        detail: "Gold gained ~1.5–2% after soft ADP private payrolls (76K vs 80K est.), but 10Y Treasury yields above 5.04% and DXY near 105 cap upside below $3,700–$3,705.",
+        bias: "Key FTT Levels: Support $3,635 pivot & $3,589 S1 | Resistance $3,691–$3,705. Wait for clean 15M/30M breakouts outside $3,635–$3,700."
+      },
+      {
+        time: "UPCOMING LANDMINE • DEC 4 & DEC 9", impact: "RED FOLDER • LOOKAHEAD", cls: "red-folder", impCls: "imp-high",
+        headline: "Friday Dec 4 (7:00 PM IST): US Non-Farm Payrolls (NFP) | Dec 8–9: FOMC Rate Decision",
+        detail: "Markets price a 91% probability of a 25 bps Fed hike at the Dec 8–9 FOMC meeting. Friday's NFP is the final decisive print.",
+        bias: "Prop-Firm Rule: Never hold intraday FTT positions across Friday 7:00 PM IST NFP release."
+      }
+    ];
+
+    // State Management
+    const TODAY_KEY = new Date().toISOString().slice(0, 10);
+    let state = JSON.parse(localStorage.getItem('ftt_desk_state_v3') || 'null') || {
+      date: TODAY_KEY,
+      isDst: false, // Dec 3 is Winter Standard Time
+      losses: 0,
+      trades: 0,
+      activeSession: 'ny',
+      sessionOpens: { asian: 0, london: 0, ny: 0, nyse: 0 },
+      checks: { asian: {}, london: {}, ny: {}, nyse: {} }
+    };
+    if (state.date !== TODAY_KEY) {
+      state.date = TODAY_KEY;
+      state.losses = 0;
+      state.trades = 0;
+      state.sessionOpens = { asian: 0, london: 0, ny: 0, nyse: 0 };
+      state.checks = { asian: {}, london: {}, ny: {}, nyse: {} };
+    }
+    function saveState() { localStorage.setItem('ftt_desk_state_v3', JSON.stringify(state)); }
+
+    // Render Setup Cards
+    function renderSetups(filter = 'all') {
+      const container = document.getElementById('setupCardsContainer');
+      const list = filter === 'all' ? SETUPS_DATA : SETUPS_DATA.filter(s => s.cat === filter);
+      container.innerHTML = list.map(s => `
+        <article class="setup-card">
+          <div class="setup-header">
+            <div>
+              <span class="setup-num ${s.badgeClass}">${s.num}</span>
+              <div class="setup-title">${s.title}</div>
+            </div>
+            <div class="wr-badge">${s.wr}</div>
+          </div>
+          <div class="setup-body">
+            <div class="summary-callout"><strong>Core Idea:</strong> ${s.hook}</div>
+            <div class="rule-matrix">
+              <div class="rule-row"><span class="rule-label lbl-ctx">1. Market Context & Timeframe</span>${s.context}</div>
+              <div class="rule-row"><span class="rule-label lbl-ent">2. Exact Entry Trigger</span>${s.entry}</div>
+              <div class="rule-row"><span class="rule-label lbl-sl">3. Stop-Loss (Visible in Platform)</span>${s.sl}</div>
+              <div class="rule-row"><span class="rule-label lbl-tp">4. Take Profit & Breakeven</span>${s.tp}</div>
+              <div class="rule-row"><span class="rule-label lbl-mrisk">5. FTT M.Risk Rule</span>${s.mrisk}</div>
+            </div>
+            <div class="skip-box"><strong>🚫 Suppression Filter:</strong> ${s.skip}</div>
+            <div class="chart-pair-box">
+              <div class="chart-pair-label"><span>📸 Original Chaitu Reference Charts</span><span>Tap to Zoom 🔍</span></div>
+              <div class="chart-pair">
+                ${s.charts.map(c => {
+                  const idx = ALL_57_CHARTS.indexOf(c.file);
+                  return `
+                    <div class="chart-slot" onclick="openLb(${idx >= 0 ? idx : 0})">
+                      <img src="./CHAITU SETUPS/${c.file}" loading="lazy" alt="${c.label}">
+                      <div class="chart-slot-cap">${c.label}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
     }
 
+    function filterSetups(cat, btn) {
+      document.querySelectorAll('.filter-row .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderSetups(cat);
+    }
+
+    // Render All 57 Charts Archive
+    function renderFullGallery() {
+      const q = (document.getElementById('chartSearch').value || '').toLowerCase().trim();
+      const grid = document.getElementById('fullGalleryGrid');
+      const filtered = ALL_57_CHARTS.map((file, idx) => ({ file, idx })).filter(item =>
+        !q || item.file.toLowerCase().includes(q) || `chart #${item.idx + 1}`.includes(q) || `${item.idx + 1}` === q
+      );
+      document.getElementById('chartCountBadge').innerText = filtered.length;
+      grid.innerHTML = filtered.map(item => `
+        <div class="archive-item" onclick="openLb(${item.idx})">
+          <img src="./CHAITU SETUPS/${item.file}" loading="lazy" alt="Chart #${item.idx + 1}">
+          <div class="archive-meta">
+            <div class="archive-num">Chart #${item.idx + 1} of 57</div>
+            <div class="archive-file">${item.file}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Session Checklist Logic
+    function selectSession(sessId, countOpen = true) {
+      state.activeSession = sessId;
+      if (countOpen) state.sessionOpens[sessId] = (state.sessionOpens[sessId] || 0) + 1;
+      saveState();
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const tabsEl = document.getElementById('sessionSelector');
+      tabsEl.innerHTML = SESSIONS_CFG.map(s => `
+        <div class="sess-btn ${state.activeSession === s.id ? 'active' : ''}" onclick="selectSession('${s.id}', true)">
+          <span class="s-name">${s.name}</span>
+          <span class="s-time">${state.isDst ? s.dstTime : s.stdTime}</span>
+          <span class="s-count">Opened: ${state.sessionOpens[s.id] || 0}x</span>
+        </div>
+      `).join('');
+
+      const curChecks = state.checks[state.activeSession] || {};
+      const listEl = document.getElementById('checklistItemsContainer');
+      listEl.innerHTML = CHECKLIST_TEMPLATE.map(item => {
+        const checked = !!curChecks[item.id];
+        return `
+          <label class="chk-item ${checked ? 'done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)">
+            <div>
+              <div class="chk-title">${item.title}</div>
+              <div class="chk-sub">${item.sub}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCheck(itemId, val) {
+      if (!state.checks[state.activeSession]) state.checks[state.activeSession] = {};
+      state.checks[state.activeSession][itemId] = val;
+      saveState();
+      renderChecklist();
+    }
+
+    function resetCurrentSessionChecks() {
+      state.checks[state.activeSession] = {};
+      saveState();
+      renderChecklist();
+    }
+
+    // Render News Feed
+    function renderNews() {
+      document.getElementById('newsFeedContainer').innerHTML = NEWS_ITEMS.map(n => `
+        <div class="news-card ${n.cls}">
+          <div class="news-top">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">${n.time}</span>
+            <span class="impact-tag ${n.impCls}">${n.impact}</span>
+          </div>
+          <div class="news-headline">${n.headline}</div>
+          <div class="news-detail">${n.detail}</div>
+          <div class="news-bias">${n.bias}</div>
+        </div>
+      `).join('');
+    }
+
+    // Calculator
     function calculateRisk() {
-      const sl = parseFloat(document.getElementById('calcSl').value) || 25;
       const asset = document.getElementById('calcAsset').value;
-      let multiplier = asset === 'MNQ' ? 2 : (asset === 'MGC' ? 10 : 1);
-      const totalRisk = sl * multiplier;
-      document.getElementById('calcOutput').innerHTML = `
-        <b>M.Risk Breakdown (${asset}):</b><br>
-        • Total SL Distance: ${sl} pts<br>
-        • 75% Reflip Cut Risk: $${(totalRisk * 0.75).toFixed(2)}<br>
-        • Full Cut Risk: $${totalRisk.toFixed(2)}<br>
-        • Target (90% secure @ 25-30p): Win +${(totalRisk * 2.5).toFixed(2)}
+      const riskUsd = parseFloat(document.getElementById('calcRiskUsd').value) || 250;
+      const slPts = parseFloat(document.getElementById('calcSlPts').value) || 20;
+      const ptVal = asset === 'MNQ' ? 2 : 10;
+      const maxSl = asset === 'MNQ' ? 125 : (asset === 'MGC' ? 25 : 35);
+      const contracts = Math.max(0.01, riskUsd / (slPts * ptVal));
+
+      const warnEl = document.getElementById('calcWarning');
+      if (slPts > maxSl) {
+        warnEl.innerHTML = `⚠️ <strong>FTT SL Cap Exceeded:</strong> ${slPts} pts exceeds max ${maxSl} pts for ${asset}. Skip or wait for tighter pullback!`;
+      } else {
+        warnEl.innerHTML = `✅ Stop-Loss (${slPts} pts) is within the FTT ${maxSl}-pt cap for ${asset}.`;
+      }
+
+      document.getElementById('calcResults').innerHTML = `
+        <div class="res-tile"><span>Position Size</span><strong>${asset === 'XAUUSD' ? contracts.toFixed(2) + ' Lots' : Math.max(1, Math.floor(contracts)) + ' Micros'}</strong></div>
+        <div class="res-tile"><span>M.Risk Reflip Cut (75%)</span><strong style="color:var(--amber);">-$${(riskUsd * 0.75).toFixed(0)}</strong></div>
+        <div class="res-tile"><span>Move to BE Trigger</span><strong style="color:var(--blue);">+10 to +15 Pips</strong></div>
+        <div class="res-tile"><span>TP1 (Secure 90% @ 25–30p)</span><strong style="color:var(--green);">+$${(riskUsd * 1.25).toFixed(0)}</strong></div>
       `;
     }
+
+    // Lightbox Navigation
+    let currentLbIdx = 0;
+    function openLb(idx) {
+      currentLbIdx = (idx + ALL_57_CHARTS.length) % ALL_57_CHARTS.length;
+      const file = ALL_57_CHARTS[currentLbIdx];
+      document.getElementById('lbImg').src = `./CHAITU SETUPS/${file}`;
+      document.getElementById('lbCaption').innerText = `Chart #${currentLbIdx + 1} of 57 — ${file}`;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+    function stepLb(delta) { openLb(currentLbIdx + delta); }
+    function closeLb() { document.getElementById('lightbox').style.display = 'none'; }
+
+    // Top Command Bar & Live IST Clock
+    function toggleDst() {
+      state.isDst = !state.isDst;
+      saveState();
+      updateClockAndSession();
+      renderChecklist();
+    }
+
+    function adjCounter(key, delta) {
+      state[key] = Math.max(0, Math.min(5, (state[key] || 0) + delta));
+      saveState();
+      updateGuardrails();
+    }
+
+    function resetDay() {
+      state.losses = 0;
+      state.trades = 0;
+      state.sessionOpens = { asian: 0, london: 0, ny: 0, nyse: 0 };
+      state.checks = { asian: {}, london: {}, ny: {}, nyse: {} };
+      saveState();
+      updateGuardrails();
+      renderChecklist();
+    }
+
+    function updateGuardrails() {
+      document.getElementById('lossCount').innerText = state.losses;
+      document.getElementById('tradeCount').innerText = state.trades;
+      document.getElementById('lossBox').className = state.losses >= 2 ? 'stat-box danger' : 'stat-box';
+      document.getElementById('tradeBox').className = state.trades >= 2 ? 'stat-box danger' : 'stat-box';
+      if (state.losses >= 2) {
+        document.getElementById('botLiveMsg').innerHTML = '🛑 <strong>TWO-LOSS STOP TRIGGERED:</strong> Close charts for the day to protect capital.';
+      }
+    }
+
+    function updateClockAndSession() {
+      const now = new Date();
+      const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000));
+      document.getElementById('istClock').innerText = ist.toTimeString().split(' ')[0] + ' IST';
+      document.getElementById('dstToggle').innerText = state.isDst ? 'Summer (DST)' : 'Winter (STD)';
+
+      const mins = ist.getHours() * 60 + ist.getMinutes();
+      let active = null;
+      for (const s of SESSIONS_CFG) {
+        const st = state.isDst ? s.startDst : s.startStd;
+        if (mins >= st && mins <= st + 120) { active = s; break; }
+      }
+      const box = document.getElementById('sessionStatusBox');
+      const txt = document.getElementById('sessionStatusText');
+      const ico = document.getElementById('sessionStatusIcon');
+      if (active) {
+        box.className = 'stat-box open';
+        txt.innerText = `${active.name} Active`;
+        ico.innerText = '🟢';
+      } else {
+        box.className = 'stat-box closed';
+        txt.innerText = 'Outside 2H Window';
+        ico.innerText = '🟡';
+      }
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'checklist') selectSession(state.activeSession, true);
+    }
+
+    async function enableBrowserAlerts() {
+      if (window.self !== window.top) {
+        alert('Open your direct GitHub Pages URL (not inside an iframe) to enable Android/Desktop system notifications.');
+        return;
+      }
+      if ('Notification' in window) {
+        const res = await Notification.requestPermission();
+        if (res === 'granted') new Notification('FTT Session Bot Active', { body: 'Session & Red-Folder News alerts enabled.' });
+      }
+    }
+
+    // Boot
+    renderSetups('all');
+    renderFullGallery();
+    renderChecklist();
+    renderNews();
+    calculateRisk();
+    updateGuardrails();
+    updateClockAndSession();
+    setInterval(updateClockAndSession, 1000);
   </script>
 </body>
 </html>
