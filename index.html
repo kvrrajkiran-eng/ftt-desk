@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>FTT Execution Desk — Chaitu Master Playbook</title>
+  <title>FTT Execution Desk — Master Trading Playbook + Chaitu Flow</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#070c18">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <style>
@@ -19,22 +19,22 @@
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.12);
       --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-bg: rgba(239, 68, 68, 0.14);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-bg: rgba(245, 158, 11, 0.13);
       --blue: #38bdf8;
       --blue-bg: rgba(56, 189, 248, 0.12);
       --purple: #a78bfa;
-      --purple-bg: rgba(167, 139, 250, 0.12);
+      --purple-bg: rgba(167, 139, 250, 0.13);
       --cyan: #22d3ee;
-      --cyan-bg: rgba(34, 211, 238, 0.12);
+      --cyan-bg: rgba(34, 211, 238, 0.13);
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg-primary); color: var(--text-main); min-height: 100vh; padding-bottom: 84px; line-height: 1.5; }
+    body { background: var(--bg-primary); color: var(--text-main); min-height: 100vh; padding-bottom: 86px; line-height: 1.5; }
 
     /* Sticky Top Command Bar */
     header {
@@ -44,16 +44,16 @@
     }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; letter-spacing: 0.2px; }
-    .brand-tag { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .brand-tag { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); font-size: 0.66rem; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
     .clock-pill {
       display: flex; align-items: center; gap: 8px; background: var(--bg-card);
-      border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700;
     }
     .dst-btn {
       background: var(--bg-card-alt); color: var(--amber); border: 1px solid rgba(245,158,11,0.4);
-      border-radius: 12px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+      border-radius: 12px; padding: 2px 8px; font-size: 0.69rem; font-weight: 700; cursor: pointer;
     }
-    .status-strip { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+    .status-strip { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; }
     .stat-box {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
       padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem;
@@ -63,7 +63,7 @@
     .stat-box.danger { border-color: var(--red); background: var(--red-bg); }
     .mini-ctrl { display: flex; align-items: center; gap: 5px; }
     .mini-ctrl button {
-      width: 20px; height: 20px; border-radius: 5px; border: 1px solid var(--border-bright);
+      width: 21px; height: 21px; border-radius: 5px; border: 1px solid var(--border-bright);
       background: var(--bg-surface); color: var(--text-main); font-weight: 700; cursor: pointer; line-height: 1;
     }
 
@@ -73,57 +73,62 @@
       border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 10px 14px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .bot-title { font-size: 0.85rem; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 6px; }
-    .bot-msg { font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; }
+    .bot-bar.blackout { border-color: var(--red); background: linear-gradient(135deg, rgba(239,68,68,0.18), #140c16); }
+    .bot-title { font-size: 0.84rem; font-weight: 800; color: var(--blue); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bot-msg { font-size: 0.78rem; color: var(--text-sub); margin-top: 3px; }
     .bot-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn {
       border: 1px solid var(--border-bright); background: var(--bg-card-alt); color: var(--text-main);
-      padding: 6px 11px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+      padding: 6px 11px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
     }
     .btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn-purple { background: #6d28d9; border-color: #a78bfa; color: #fff; }
     .btn-red { background: #dc2626; border-color: #ef4444; color: #fff; }
 
     /* Container & Tabs */
-    .container { max-width: 1240px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
     .section-head {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .section-head h2 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .sub-note { font-size: 0.8rem; color: var(--text-muted); }
+    .sub-note { font-size: 0.79rem; color: var(--text-muted); }
 
-    /* Legend Banner for Dual-Source Architecture */
+    /* Badges & Source Legend */
     .source-legend {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 12px; margin-bottom: 12px; font-size: 0.75rem;
+      padding: 9px 12px; margin-bottom: 12px; font-size: 0.74rem;
     }
     .badge-pdf {
-      background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,0.45);
-      font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.3px;
+      background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,0.48);
+      font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.35px; white-space: nowrap;
     }
     .badge-chaitu {
-      background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.45);
-      font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.3px;
+      background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.5);
+      font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.35px; white-space: nowrap;
     }
     .badge-wick {
-      background: var(--cyan-bg); color: var(--cyan); border: 1px solid rgba(34,211,238,0.45);
-      font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.3px;
+      background: var(--cyan-bg); color: var(--cyan); border: 1px solid rgba(34,211,238,0.5);
+      font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 0.35px; white-space: nowrap;
     }
+    .badge-shield-clear { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.45); font-size: 0.68rem; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+    .badge-shield-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.5); font-size: 0.68rem; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+    .badge-shield-red { background: var(--red-bg); color: #fca5a5; border: 1px solid var(--red); font-size: 0.68rem; padding: 2px 7px; border-radius: 5px; font-weight: 800; }
 
     /* Filter Pills */
-    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     .pill {
       padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border);
-      background: var(--bg-card); color: var(--text-sub); font-size: 0.76rem; font-weight: 600; cursor: pointer;
+      background: var(--bg-card); color: var(--text-sub); font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
     .pill.active { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
 
     /* Eye-Catcher Setup Cards */
-    .setup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 16px; }
     .setup-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s;
@@ -134,72 +139,73 @@
       display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
     }
     .setup-num {
-      display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
-      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+      display: inline-block; font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.4px;
     }
     .tag-core { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
     .tag-flow { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
     .tag-adv { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
-    .setup-title { font-size: 1rem; font-weight: 800; color: var(--text-main); }
+    .setup-title { font-size: 1rem; font-weight: 800; color: var(--text-main); margin-top: 3px; }
     .wr-badge {
       background: var(--bg-primary); border: 1px solid var(--border-bright); color: var(--green);
-      font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+      font-size: 0.71rem; font-weight: 800; padding: 4px 8px; border-radius: 8px; white-space: nowrap;
     }
 
     .setup-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .summary-callout {
       background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--blue);
-      padding: 8px 10px; border-radius: 0 8px 8px 0; font-size: 0.81rem; color: var(--text-sub);
+      padding: 8px 10px; border-radius: 0 8px 8px 0; font-size: 0.8rem; color: var(--text-sub);
     }
 
     /* Section Blocks Inside Setup Card */
     .block-box {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
     }
-    .block-box.pdf-block { border-color: rgba(167, 139, 250, 0.35); }
+    .block-box.pdf-block { border-color: rgba(167, 139, 250, 0.4); }
     .block-box.chaitu-block {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), rgba(34, 211, 238, 0.05));
-      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), rgba(34, 211, 238, 0.06));
+      border-color: rgba(245, 158, 11, 0.45);
     }
     .block-head {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.07);
       flex-wrap: wrap;
     }
-    .block-title { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.3px; }
+    .block-title { font-size: 0.73rem; font-weight: 800; letter-spacing: 0.35px; }
 
     .rule-matrix { display: grid; grid-template-columns: 1fr; gap: 6px; }
     .rule-row {
-      background: rgba(7, 12, 24, 0.55); border: 1px solid rgba(35, 53, 84, 0.7); border-radius: 7px;
+      background: rgba(7, 12, 24, 0.58); border: 1px solid rgba(35, 53, 84, 0.75); border-radius: 7px;
       padding: 6px 9px; font-size: 0.77rem; color: var(--text-sub);
     }
-    .rule-label { font-weight: 800; text-transform: uppercase; font-size: 0.66rem; letter-spacing: 0.4px; display: block; margin-bottom: 2px; }
+    .rule-label { font-weight: 800; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.4px; display: block; margin-bottom: 2px; }
     .lbl-ctx { color: var(--purple); }
     .lbl-ent { color: var(--green); }
     .lbl-sl { color: var(--red); }
-    .lbl-note { color: var(--text-muted); }
+    .lbl-tgt { color: var(--blue); }
+    .lbl-clar { color: #fbbf24; }
 
     /* Chaitu Enhancement Chips */
     .chaitu-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
     .chaitu-row {
-      background: rgba(7, 12, 24, 0.72); border: 1px solid rgba(245, 158, 11, 0.25);
-      border-radius: 7px; padding: 6px 9px; font-size: 0.77rem; color: var(--text-sub);
+      background: rgba(7, 12, 24, 0.74); border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 7px; padding: 7px 9px; font-size: 0.77rem; color: var(--text-sub);
     }
-    .chaitu-row.wick-row { border-color: rgba(34, 211, 238, 0.3); }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .chaitu-row.wick-row { border-color: rgba(34, 211, 238, 0.35); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
     .mini-chip {
-      font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+      font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 5px;
       background: var(--bg-card); border: 1px solid var(--border-bright); color: var(--text-main);
     }
 
     .skip-box {
-      background: var(--red-bg); border: 1px solid rgba(239,68,68,0.35); border-radius: 8px;
+      background: var(--red-bg); border: 1px solid rgba(239,68,68,0.38); border-radius: 8px;
       padding: 7px 10px; font-size: 0.76rem; color: #fecaca;
     }
 
     /* Original Chart Pair Strip inside Setup Card */
     .chart-pair-box { border-top: 1px solid var(--border); padding-top: 10px; margin-top: auto; }
-    .chart-pair-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .chart-pair-label { font-size: 0.71rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
     .chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .chart-slot {
       position: relative; background: #050811; border: 1px solid var(--border); border-radius: 8px;
@@ -209,17 +215,17 @@
     .chart-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .chart-slot-cap {
       position: absolute; bottom: 0; left: 0; right: 0; background: rgba(7,12,24,0.88);
-      font-size: 0.65rem; font-weight: 700; padding: 3px 6px; color: var(--text-main); text-align: center;
+      font-size: 0.64rem; font-weight: 700; padding: 3px 6px; color: var(--text-main); text-align: center;
     }
 
     /* Pre & Post Trade Guide Cards */
-    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 16px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 14px; }
     .guide-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .guide-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .guide-card h3 { font-size: 0.93rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .guide-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .guide-list li {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 10px; font-size: 0.8rem; color: var(--text-sub);
+      padding: 8px 10px; font-size: 0.79rem; color: var(--text-sub);
     }
     .guide-list li strong { color: var(--text-main); }
 
@@ -233,7 +239,7 @@
     .archive-item img { width: 100%; height: 120px; object-fit: cover; background: #050811; }
     .archive-meta { padding: 7px 8px; }
     .archive-num { font-size: 0.72rem; font-weight: 800; color: var(--blue); }
-    .archive-file { font-size: 0.65rem; color: var(--text-muted); word-break: break-all; margin-top: 2px; }
+    .archive-file { font-size: 0.64rem; color: var(--text-muted); word-break: break-all; margin-top: 2px; }
 
     /* Session Checklist */
     .session-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
@@ -246,13 +252,20 @@
     .sess-btn .s-time { font-size: 0.66rem; color: var(--text-muted); display: block; }
     .sess-btn .s-count { font-size: 0.65rem; color: var(--blue); font-weight: 700; margin-top: 2px; display: block; }
 
+    .readiness-bar {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .prog-track { flex: 1; height: 8px; background: var(--bg-surface); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); width: 0%; transition: width 0.2s; }
+
     .chk-item {
       display: flex; align-items: flex-start; gap: 10px; background: var(--bg-card);
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
     }
     .chk-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); }
     .chk-item.done { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.06); }
-    .chk-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+    .chk-title { font-size: 0.84rem; font-weight: 700; color: var(--text-main); }
     .chk-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
     /* Breaking News & Economic Calendar */
@@ -267,7 +280,7 @@
     .news-card.red-folder { border-left: 4px solid var(--red); }
     .news-card.amber-folder { border-left: 4px solid var(--amber); }
     .news-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .impact-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+    .impact-tag { font-size: 0.67rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
     .imp-high { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
     .imp-med { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
     .news-headline { font-size: 0.9rem; font-weight: 800; margin-bottom: 4px; }
@@ -275,14 +288,14 @@
     .news-bias { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.74rem; color: var(--blue); font-weight: 600; }
 
     /* Calculator */
-    .calc-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; max-width: 650px; }
+    .calc-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; max-width: 680px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .field label { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
     .field input, .field select {
       width: 100%; background: var(--bg-surface); border: 1px solid var(--border-bright);
       color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 0.85rem;
     }
-    .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+    .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-top: 12px; }
     .res-tile { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
     .res-tile span { font-size: 0.7rem; color: var(--text-muted); display: block; }
     .res-tile strong { font-size: 1rem; color: var(--text-main); margin-top: 2px; display: block; }
@@ -294,7 +307,7 @@
       border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px;
     }
     .nav-btn {
-      background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 600;
+      background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
     .nav-btn span.ico { font-size: 1.15rem; }
@@ -308,7 +321,7 @@
     #lightbox img { max-width: 96vw; max-height: 78vh; border-radius: 10px; border: 1px solid var(--border-bright); }
     .lb-bar {
       display: flex; align-items: center; gap: 12px; margin-top: 12px; background: var(--bg-card);
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); flex-wrap: wrap; justify-content: center;
     }
     #lbCaption { font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
   </style>
@@ -318,7 +331,7 @@
   <!-- Sticky Top Command Bar -->
   <header>
     <div class="top-row">
-      <div class="brand">⚡ FTT Execution Desk <span class="brand-tag">PDF + CHAITU FLOW EDITION</span></div>
+      <div class="brand">⚡ FTT Execution Desk <span class="brand-tag">MASTER PLAYBOOK PDF + CHAITU FLOW</span></div>
       <div class="clock-pill">
         <span id="istClock">00:00:00 IST</span>
         <button class="dst-btn" id="dstToggle" onclick="toggleDst()">Winter (STD)</button>
@@ -346,13 +359,17 @@
     </div>
   </header>
 
-  <!-- Session Bot Strip -->
-  <div class="bot-bar">
+  <!-- Session Bot & Live News Shield Strip -->
+  <div class="bot-bar" id="botBar">
     <div>
-      <div class="bot-title">🤖 Session Bot & News Shield <span id="newsShieldBadge" style="font-size:0.7rem; background:var(--green-bg); color:var(--green); padding:2px 6px; border-radius:5px;">CLEAR</span></div>
+      <div class="bot-title">
+        🤖 Session Bot & News Shield
+        <span id="newsShieldBadge" class="badge-shield-clear">🟢 CLEAR</span>
+      </div>
       <div class="bot-msg" id="botLiveMsg">Only execute inside the First 2 Hours of high-volume opens with ≥20–30 pips Clean Range.</div>
     </div>
     <div class="bot-actions">
+      <button class="btn btn-purple" onclick="openSummaryGrid()">🗺️ PDF 6-Setup Grid</button>
       <button class="btn" onclick="resetDay()">Reset Day</button>
       <button class="btn btn-primary" onclick="enableBrowserAlerts()">Enable Alerts</button>
     </div>
@@ -360,40 +377,40 @@
 
   <main class="container">
 
-    <!-- TAB 1: MASTER PLAYBOOK (PDF VERBATIM RULES + CHAITU M.RISK & 4H WICK FILL ENHANCEMENTS) -->
+    <!-- TAB 1: MASTER PLAYBOOK (VERBATIM PDF RULES + CHAITU M.RISK & 4H WICK FILL LAYER) -->
     <section id="tab-playbook" class="tab-pane active">
       <div class="section-head">
         <div>
           <h2>📘 Chaitu Master Setup Playbook (PDF Rules + FTT Execution Layer)</h2>
-          <div class="sub-note">Every setup separates verbatim <strong>Master Trading Playbook PDF</strong> rules from <strong>Chaitu's M.Risk & 4H Wick Fill</strong> execution overlays.</div>
+          <div class="sub-note">Source-preserving <strong>Master Trading Playbook PDF</strong> rules paired with clearly badged <strong>Chaitu M.Risk</strong> &amp; <strong>4H Wick Fill</strong> execution overlays and verified original charts.</div>
         </div>
       </div>
 
       <div class="source-legend">
         <span><strong>Rule Layer Key:</strong></span>
         <span class="badge-pdf">📄 MASTER PLAYBOOK PDF</span>
-        <span style="color:var(--text-muted);">Verbatim setup conditions, entry trigger & SL rules (Pages 5–12)</span>
+        <span style="color:var(--text-muted);">Verbatim Conditions, Entry, SL, Target &amp; Editorial Clarifications (Pages 5–12)</span>
         <span class="badge-chaitu">⚡ CHAITU M.RISK</span>
-        <span style="color:var(--text-muted);">75% Reflip Cut, 90% TP (25–30p) & BE (+10–15p)</span>
+        <span style="color:var(--text-muted);">75% Reflip Cut, 100% Own Break Cut, 90% TP (25–30p) &amp; BE (+10–15p)</span>
         <span class="badge-wick">🕯️ 4H WICK FILL</span>
-        <span style="color:var(--text-muted);">HTF 15–20+ pip wick fuel & 4H flip alignment</span>
+        <span style="color:var(--text-muted);">15–20+ pip 4H wick fuel &amp; HTF flip alignment</span>
       </div>
 
       <div class="filter-row">
         <button class="pill active" onclick="filterSetups('all', this)">All 8 Setups</button>
         <button class="pill" onclick="filterSetups('pdf6', this)">📄 PDF Core 6 Setups</button>
         <button class="pill" onclick="filterSetups('core', this)">Tier 1: High-WR Core</button>
-        <button class="pill" onclick="filterSetups('flow', this)">Tier 2: MTF & Wick Fill</button>
-        <button class="pill" onclick="filterSetups('adv', this)">Tier 3: Impulse & Counter</button>
+        <button class="pill" onclick="filterSetups('flow', this)">Tier 2: MTF &amp; Wick Fill</button>
+        <button class="pill" onclick="filterSetups('adv', this)">Tier 3: Impulse &amp; Counter</button>
       </div>
 
       <div class="setup-grid" id="setupCardsContainer"></div>
 
-      <!-- Pre-Trade & Post-Trade Master Protocol -->
+      <!-- Pre-Trade, Range, Post-Trade & Editorial Terminology Protocol -->
       <div class="section-head" style="margin-top:26px;">
         <div>
-          <h2>🛡️ Pre-Trade & Post-Trade Execution Protocol</h2>
-          <div class="sub-note">Master Trading Playbook PDF (Pages 3, 4 & 13) + Prop-Firm Visible Stop-Loss & Daily Guardrails</div>
+          <h2>🛡️ Pre-Trade, Range &amp; Post-Trade Master Protocol</h2>
+          <div class="sub-note">Master Trading Playbook PDF (Pages 3, 4 &amp; 13) + Prop-Firm Visible Stop-Loss &amp; Chaitu Risk Layer</div>
         </div>
       </div>
 
@@ -401,30 +418,40 @@
         <div class="guide-card">
           <h3 style="color:var(--purple);">1️⃣ Pre-Trade Environment <span class="badge-pdf">PDF P.04</span></h3>
           <ul class="guide-list">
-            <li><strong>First 2-Hour Window Only:</strong> Execution is limited strictly to the first 2 hours of high-volume session opens. Outside these windows, do not click the button.</li>
-            <li><strong>Session Opens (IST):</strong> Asian <strong>5:30 AM</strong> • London <strong>1:30 PM</strong> (12:30 PM after Mar 29) • NY <strong>5:30 PM</strong> • NYSE Power Hour <strong>7:00 PM</strong>.</li>
-            <li><strong>News Filter (±15 Mins):</strong> Avoid execution 15 minutes before or after high-impact Red-Folder news releases.</li>
-            <li><strong>Playbook Requirement:</strong> If live market structure does not match a defined setup in the playbook, there is no trade.</li>
+            <li><strong>First 2-Hour Window Only:</strong> Execution is limited strictly to the first 2 hours of high-volume session opens. If you are not in these windows, do not click the button.</li>
+            <li><strong>Session Opens (IST):</strong> Asian <strong>5:30 AM</strong> • London <strong>1:30 PM</strong> (12:30 PM after March 29) • NY <strong>5:30 PM</strong> • NYSE Open <strong>7:00 PM</strong> ("Power Hour").</li>
+            <li><strong>News Filter (±15 Mins):</strong> Avoid execution 15 minutes before or after high-impact news releases (Red Folders).</li>
+            <li><strong>The "Playbook" Requirement:</strong> If current market structure does not match a defined setup in the playbook, there is no trade.</li>
           </ul>
         </div>
 
         <div class="guide-card">
-          <h3 style="color:var(--cyan);">2️⃣ Technical Range & Global SL <span class="badge-pdf">PDF P.04</span></h3>
+          <h3 style="color:var(--cyan);">2️⃣ Technical Range &amp; Global SL <span class="badge-pdf">PDF P.04</span></h3>
           <ul class="guide-list">
-            <li><strong>Clean Range Minimum (20–30 Pips):</strong> Measure left-hand traffic—look for a minimum of 20–30 pips of unobstructed clean traffic.</li>
-            <li><strong>The "Range of Death" (&lt; 50 Pips):</strong> Avoid any consolidation or choppy area smaller than 50 pips to prevent fakeout traps.</li>
-            <li><strong>Wick Fill Requirement (15–20+ Pips):</strong> For Wick Fill setups, the preceding 4H wick should ideally be 15–20 pips or more.</li>
-            <li><strong>Global Stop-Loss Rule:</strong> For prop firms (The5ers / MFFP), all stop-loss orders must always be <strong>strictly visible in the trading platform</strong>.</li>
+            <li><strong>Clean Range Minimum (20–30 Pips):</strong> Look for a minimum of 20–30 pips of "clean traffic" on the left-hand side before entering.</li>
+            <li><strong>The "Range of Death" (&lt; 50 Pips):</strong> Any consolidation or choppy area smaller than 50 pips should be avoided to prevent getting trapped in fakeouts.</li>
+            <li><strong>Wick Fill Requirement (15–20+ Pips):</strong> For a Wick Fill setup, the preceding wick should ideally be 15–20 pips or more.</li>
+            <li><strong>Global Stop-Loss Rule:</strong> For prop firms like The5ers / MFFP, all stop-loss orders must always be <strong>strictly visible in the trading platform</strong>.</li>
           </ul>
         </div>
 
         <div class="guide-card">
-          <h3 style="color:var(--amber);">3️⃣ Post-Trade & M.Risk Rules <span class="badge-pdf">PDF P.13</span> <span class="badge-chaitu">+ CHAITU</span></h3>
+          <h3 style="color:var(--amber);">3️⃣ Strict Post-Trade &amp; M.Risk <span class="badge-pdf">PDF P.13</span> <span class="badge-chaitu">+ CHAITU</span></h3>
           <ul class="guide-list">
-            <li><strong>The "Two-Loss" Stop (PDF):</strong> If 2 full stop-losses are hit in one session, stop for the day to prevent revenge trading.</li>
-            <li><strong>Payout Protection (PDF):</strong> Once your daily target (e.g., 1–2%) is reached, close the platform.</li>
-            <li><strong>Chaitu M.Risk & Targets:</strong> Cut <strong>75% off</strong> on entry candle reflip (100% if own high/low breaks). Move SL to <strong>BE at +10–15p</strong>; secure <strong>90% at 25–30p</strong>; leave 10% runner.</li>
-            <li><strong>Good Loss vs. Bad Loss Journal (PDF):</strong> Log setup name, entry time, Clean Range (Y/N), and classify every loss as Good (rules followed) or Bad (over-trading/over-risking).</li>
+            <li><strong>The "Two-Loss" Stop (PDF):</strong> If two full stop-losses are hit in one session, stop for the day to prevent revenge trading.</li>
+            <li><strong>Payout Protection (PDF):</strong> Once a daily target (e.g., 1–2%) is reached, close the platform.</li>
+            <li><strong>Journal &amp; Reflect (PDF):</strong> Log setup name, entry time, Clean Range (Y/N), and classify every loss as a <strong>Good Loss</strong> (rules followed) or <strong>Bad Loss</strong> (over-trading / over-risking).</li>
+            <li><strong>Chaitu M.Risk Resolution:</strong> Because PDF Page 13 leaves trade-level targets &amp; sizing open, Chaitu's flow layer applies: <strong>75% off on entry reflip</strong>, <strong>100% cut on own high/low break</strong>, <strong>BE at +10–15p</strong>, and <strong>90% TP at 25–30p</strong> (+10% runner).</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3 style="color:var(--blue);">4️⃣ Editorial Terminology <span class="badge-pdf">PDF P.13</span></h3>
+          <ul class="guide-list">
+            <li><strong>BOPCH / BOPCL:</strong> Chart shorthand for <em>Break of Previous Candle High</em> (long trigger) and <em>Break of Previous Candle Low</em> (short trigger).</li>
+            <li><strong>Candle Body vs. Wick:</strong> Body is the distance between open and close; wick is the rejection extension beyond the body.</li>
+            <li><strong>Clean Traffic / Clean Range:</strong> The unobstructed left-hand price path with zero stacked wick rejections between entry and target.</li>
+            <li><strong>Unresolved PDF Risk Note:</strong> Position sizing and trade-level targets are not defined in the written PDF—use the <strong>🧮 M.Risk</strong> tab and Chaitu's badges above for exact execution sizing.</li>
           </ul>
         </div>
       </div>
@@ -447,12 +474,16 @@
       <div class="section-head">
         <div>
           <h2>📋 Session-Based Pre-Trade Checklist</h2>
-          <div class="sub-note">Tracks how many times each session checklist is opened today and enforces PDF + FTT rules per session.</div>
+          <div class="sub-note">Tracks how many times each session checklist is opened today and enforces PDF + Chaitu FTT rules per session.</div>
         </div>
         <button class="btn" onclick="resetCurrentSessionChecks()">Clear Session Ticks</button>
       </div>
 
       <div class="session-tabs" id="sessionSelector"></div>
+      <div class="readiness-bar">
+        <span style="font-size:0.78rem; font-weight:800; white-space:nowrap;" id="readinessLabel">Execution Clearance: 0/7 (0%)</span>
+        <div class="prog-track"><div class="prog-fill" id="readinessFill"></div></div>
+      </div>
       <div id="checklistItemsContainer"></div>
     </section>
 
@@ -460,8 +491,8 @@
     <section id="tab-news" class="tab-pane">
       <div class="section-head">
         <div>
-          <h2>📰 Breaking Market News & Economic Calendar (Dec 3, 2026)</h2>
-          <div class="sub-note">Live macro catalysts, Red-Folder ±15m blackout windows, and Gold (XAUUSD / MGC) & Nasdaq (MNQ) impact.</div>
+          <h2>📰 Breaking Market News &amp; Economic Calendar (Dec 3, 2026)</h2>
+          <div class="sub-note">Live macro catalysts, Red-Folder ±15m blackout windows, and Gold (XAUUSD / MGC) &amp; Nasdaq (MNQ) impact.</div>
         </div>
       </div>
 
@@ -480,7 +511,7 @@
     <section id="tab-calc" class="tab-pane">
       <div class="section-head">
         <div>
-          <h2>🧮 FTT M.Risk, Stop-Loss & Runner Calculator</h2>
+          <h2>🧮 FTT M.Risk, Stop-Loss &amp; Runner Calculator</h2>
           <div class="sub-note">Exact FTT sizing for XAUUSD, MGC ($10/pt, max 25pt SL), and MNQ ($2/pt, max 125pt SL).</div>
         </div>
       </div>
@@ -555,57 +586,60 @@
       "photo_6_2026-12-02_17-39-23.jpg", "photo_7_2026-12-02_17-39-23.jpg", "photo_8_2026-12-02_17-39-23.jpg"
     ];
 
-    // 2. Complete 8 FTT Playbook Setups — Explicit PDF Rules + Chaitu M.Risk & 4H Wick Fill Enhancements
+    // 2. Complete 8 FTT Playbook Setups — Source-Preserving PDF Verbatim Rules + Badged Chaitu M.Risk & 4H Wick Fill Layer
     const SETUPS_DATA = [
       {
         id: "S1", num: "Setup #1 • Tier 1", cat: "core", isPdfCore: true, pdfPage: "PDF P.06–07", badgeClass: "tag-core",
-        title: "The A+ Setup (Breakout + Pause Candle)",
+        title: "The A+ Setup (Breakout + Confirmation Pause)",
         wr: "85% Win Rate",
-        hook: "Range break followed by a confirmation pause candle strictly OUTSIDE the broken level (respecting prior candle lows/highs), launching on a Buy Stop or Sell Stop.",
-        pdfConditions: "15M/30M candle breaks and closes above Resistance or below Support. Confirmation candle has a small body relative to its wick (or strong body) closing strictly OUTSIDE the broken range, respecting prior candle lows (bullish) or highs (bearish).",
-        pdfEntry: "Wait for a wick down and place Buy Stop on top of the confirmation candle high (Long), or wait for a wick up and place Sell Stop at the bottom of the confirmation candle low (Short).",
-        pdfSl: "Placed strictly below the current/entry candle low (Long) or above the current/entry candle high (Short).",
-        pdfNote: "PDF Clarification: Original example charts use Buy/Sell Stop entries after a localized wick forms outside the range rather than waiting for a second candle close.",
-        chaituMrisk: "Cut 75% off immediately if entry candle reflips against position; cut full 100% if own candle low/high breaks. Move SL to BE at +10–15 pips; secure 90% at 25–30 pips + 10% runner.",
-        chaituWick: "Best when breaking into an unfilled 15–20+ pip 4H wick or 20–30+ pip Clean Range. Cancel pending Buy/Sell Stop if unfilled in the last 3 minutes of the candle.",
-        skip: "SKIP if the bearish/bullish pause candle closes back INSIDE the broken range (that invalidates A+ and converts into a Fakeout).",
+        hook: "Range break accompanied by a confirmation pause candle strictly OUTSIDE the broken level (respecting prior candle lows/highs), launching on Buy Stop or Sell Stop.",
+        pdfConditions: "The confirmation candle should have a small body relative to its wick or a 'big body' that clearly exits the range. Original examples: broke above range with bearish candle closing above range respecting previous candle lows (Long) / broke below range with bullish candle closing below range respecting previous candle highs (Short).",
+        pdfEntry: "Written Rule: Wait for a 15M/30M candle to break and close above resistance or below support. Original Chart Rule (P.07): Wait for a wick down & place Buy Stop on top of candle high (Long); wait for a wick up & place Sell Stop on bottom of candle low (Short).",
+        pdfSl: "Written Rule: Placed at the low of the entry candle or the previous candle's low. Original Bearish Chart (P.07): Current candle high.",
+        pdfTarget: "Chart labels Take Profit; no written target placement rule in PDF → resolved by Chaitu M.Risk layer below.",
+        pdfClar: "Written stop uses lows while the original bearish example uses candle high; chart uses Buy/Sell Stop entries after a wick rather than waiting for a second close.",
+        chaituMrisk: "Cut 75% off immediately if entry candle reflips against you; cut full 100% if own candle low/high breaks. Move SL to BE at +10–15 pips; secure 90% at 25–30 pips + 10% runner.",
+        chaituWick: "Highest probability when the A+ breakout exits into an unfilled 15–20+ pip 4H wick or 20–30+ pip Clean Range. Cancel pending Buy/Sell Stop if unfilled in the last 3 minutes of the candle.",
+        skip: "SKIP if the confirmation pause candle closes back INSIDE the broken range (invalidates A+ and turns it into a Fakeout).",
         charts: [
-          { file: "photo_1_2026-12-02_17-34-38.jpg", label: "A+ Bullish / Bearish Diagram" },
-          { file: "photo_2_2026-12-02_17-34-38.jpg", label: "Breakout Buy 4 (A+) Example" }
+          { file: "photo_3_2026-12-02_17-35-20.jpg", label: "PDF P.07: A+ Original Examples" },
+          { file: "photo_2_2026-12-02_17-35-06.jpg", label: "PDF: A+ Core Setup Diagram" }
         ]
       },
       {
         id: "S2", num: "Setup #2 • Tier 1", cat: "core", isPdfCore: true, pdfPage: "PDF P.05", badgeClass: "tag-core",
         title: "Breakout Setup (The Foundation)",
         wr: "75–80% Win Rate",
-        hook: "Decisive 15M/30M candle closes outside a major range level with ≥70% body strength into an unobstructed Clean Range.",
-        pdfConditions: "Price breaks a major 15M/30M support or resistance level. The breakout candle body must be strong: at least 70% body and maximum 30% wick.",
-        pdfEntry: "Wait for the Candle Close outside the level, then enter on the next candle Break of Previous Candle High (BOPCH) for longs or Break of Previous Candle Low (BOPCL) for shorts.",
-        pdfSl: "Chart marks STOP LOSS below the breakout area / entry candle low (longs) or above breakout candle high (shorts).",
-        pdfNote: "PDF Clarification: Avoid breaking out of tight choppy boxes smaller than 50 pips ('Range of Death').",
-        chaituMrisk: "Entry candle reflip → close 75% off immediately; own low/high break → cut full 100%. Secure 90% at 25–30 pips; move SL to BE once previous high/low breaks (+10–15 pips).",
+        hook: "Confirmed break of a major 15M/30M support or resistance level with strong body dominance (≥70% body) into an unobstructed Clean Range.",
+        pdfConditions: "Context: Price breaks a major 15M/30M level. The body must be strong: at least 70% body and maximum 30% wick.",
+        pdfEntry: "Wait for the Candle Close outside the level.",
+        pdfSl: "Not specified in written PDF rules (original source chart marks STOP LOSS below the breakout area).",
+        pdfTarget: "No written target in PDF → resolved by Chaitu M.Risk layer below.",
+        pdfClar: "A close inside the level or a body below the 70% threshold fails written conditions. Chart marks BOPCH entry on the next candle after bottom wick forms.",
+        chaituMrisk: "Enter on next candle BOPCH/BOPCL after wick forms. Entry candle reflip → 75% off immediately; own low/high break → 100% cut. Secure 90% at 25–30p; BE at +10–15p.",
         chaituWick: "15M/30M Breakout + 4H Wick Fill: confirm the 4H candle has already formed its opposite wick and has 15–20+ pips of unfilled wick room ahead.",
-        skip: "SKIP if the breakout candle closes inside the level, has <70% body (weak/indecisive), or breaks straight into left-side wick rejections.",
+        skip: "SKIP if the breakout candle closes inside the level, has <70% body, or breaks out of a choppy <50-pip 'Range of Death' into left-side wick rejections.",
         charts: [
-          { file: "photo_3_2026-12-02_17-34-38.jpg", label: "Breakout Big Body Example" },
-          { file: "photo_4_2026-12-02_17-34-38.jpg", label: "Breakout Small Body Example" }
+          { file: "photo_1_2026-12-02_17-35-06.jpg", label: "PDF P.05: Breakout Setup Diagram" },
+          { file: "photo_1_2026-12-02_17-34-38.jpg", label: "Chaitu Flow: Breakout Chart" }
         ]
       },
       {
         id: "S3", num: "Setup #3 • Tier 1", cat: "core", isPdfCore: false, pdfPage: "CHAITU CORE", badgeClass: "tag-core",
         title: "Trend Pullback & Discounted Retracement",
         wr: "85–90% Win Rate",
-        hook: "Highest-win-rate trend continuation: let price pull back to a key 15M/30M S/R level after an impulse, wait for a solid confirmation close, then ride back to HH/LL.",
-        pdfConditions: "Aligned 4H/1H trend structure printing Higher Highs/Higher Lows (or LL/LH) with at least 20–30 pips of clean traffic on the left.",
-        pdfEntry: "Price pulls back to key S/R → wait for a strong bullish/bearish confirmation candle close in trend direction (never wick-only) → enter on next candle BOPCH / BOPCL.",
-        pdfSl: "Placed strictly below the pullback swing low / HL (longs) or above swing high / LH (shorts).",
-        pdfNote: "Playbook Alignment: Included in Chaitu's core high-probability framework to prevent chasing after 4–5 consecutive impulse candles.",
-        chaituMrisk: "Cut 75% off on entry candle reflip; cut 100% if swing/entry low breaks. Secure 90% at 25–30 pips (or prior HH/LL); move SL to BE at +10–15 pips.",
-        chaituWick: "15M/30M Pullback = 4H Steeper Bottom Wick & Flip: wait for the new 4H candle to print a deep bottom wick first, then enter as 15M/30M confirms the bullish flip.",
-        skip: "SKIP on wick-only rejection without a body close, or when opposing S/R zones block the clean path back to HH/LL.",
+        hook: "Highest-win-rate Chaitu continuation setup: let price pull back to a key 15M/30M S/R level after an impulse, wait for a solid confirmation body close, then ride to HH/LL.",
+        pdfConditions: "Aligned 4H/1H trend structure printing HH/HL (or LL/LH) with at least 20–30 pips of Clean Range on the left (PDF P.04 range rule).",
+        pdfEntry: "Price pulls back to key S/R → wait for a strong bullish/bearish confirmation candle close in trend direction (avoid wick-only entries) → enter on next candle BOPCH / BOPCL.",
+        pdfSl: "Placed strictly below the pullback swing low / HL (longs) or above swing high / LH (shorts), visible in platform.",
+        pdfTarget: "Prior Higher High (HH) or Lower Low (LL) with Chaitu 90% partial secure at 25–30 pips.",
+        pdfClar: "Chaitu Core Playbook Extension: Not a standalone page in the 6-setup PDF, but Chaitu's #1 recommended high-WR (90%) setup for funded accounts.",
+        chaituMrisk: "Cut 75% off on entry candle reflip; cut full 100% if pullback low/high breaks. Move SL to BE at +10–15p; secure 90% at 25–30p + 10% runner.",
+        chaituWick: "15M/30M Pullback = 4H Steeper Bottom Wick & Flip: wait for the new 4H candle to drop first and form a steep bottom wick, then enter as 15M/30M confirms the bullish flip.",
+        skip: "SKIP on wick-only rejection without body confirmation, or when opposing S/R zones block the clean path back to HH/LL.",
         charts: [
-          { file: "photo_5_2026-12-02_17-34-38.jpg", label: "Bullish Flow Pullback Buy" },
-          { file: "photo_6_2026-12-02_17-34-38.jpg", label: "Pullback Confirmation Entry" }
+          { file: "photo_5_2026-12-02_17-34-38.jpg", label: "Chaitu: Bullish Flow Pullback" },
+          { file: "photo_6_2026-12-02_17-34-38.jpg", label: "Chaitu: Pullback Confirmation" }
         ]
       },
       {
@@ -613,84 +647,89 @@
         title: "Retest Setup (Defended Breakout)",
         wr: "80% Win Rate",
         hook: "Breakout followed by a disciplined retest that holds outside the range, leaves a 10+ pip rejection wick, and launches on confirmation.",
-        pdfConditions: "Confirmed breakout followed by a retest of the broken level that fails to go back inside the range and leaves a 10+ pip rejection wick.",
-        pdfEntry: "Enter on the close of the next bullish/bearish candle confirming the rejection (or chart trigger BOPCH/BOPCL after the 10+ pip wick forms).",
-        pdfSl: "Placed strictly below the retest rejection wick (longs) or above the retest rejection wick (shorts).",
-        pdfNote: "PDF Clarification: Written rule emphasizes the confirming candle close, while the source chart marks ENTRY BOPCH once the rejection candle holds.",
-        chaituMrisk: "75% off immediately if entry candle reflips; full 100% cut if the 10+ pip retest wick extreme is violated. TP 90% at 25–30p; BE at +10–15p.",
-        chaituWick: "Defended retests on M30/H1 frequently trigger the main 4H wick-fill expansion once late counter-trend sellers are trapped at the broken level.",
+        pdfConditions: "Setup: Breakout followed by a retest that fails to go back inside the range. Price retests the broken level and leaves a 10+ pip rejection wick.",
+        pdfEntry: "Written Rule: Enter on the close of the next bullish/bearish candle confirming the rejection. Source Chart: Labels ENTRY BOPCH.",
+        pdfSl: "Placed strictly below the retest rejection wick (longs); bearish stop placement above retest wick by mirror logic.",
+        pdfTarget: "No written target in PDF → resolved by Chaitu M.Risk layer below.",
+        pdfClar: "PDF Editorial Note: Chart labels ENTRY BOPCH while written rule requires the next candle close; return inside the range or rejection wick below 10 pips fails the setup.",
+        chaituMrisk: "75% off immediately if entry candle reflips; full 100% cut if the 10+ pip retest wick extreme is violated. Secure 90% at 25–30p; BE at +10–15p.",
+        chaituWick: "Defended M30/H1 retests frequently ignite the main 4H wick-fill expansion once counter-trend traders are trapped at the broken level.",
         skip: "SKIP if price closes back inside the old range or if the rejection wick is smaller than 10 pips.",
         charts: [
-          { file: "photo_7_2026-12-02_17-34-38.jpg", label: "Defended Breakout Buy 6" },
-          { file: "photo_8_2026-12-02_17-34-38.jpg", label: "Defended Breakout Sell 6" }
+          { file: "photo_1_2026-12-02_17-35-20.jpg", label: "PDF P.09: Retest Setup Diagram" },
+          { file: "photo_7_2026-12-02_17-34-38.jpg", label: "Chaitu: Defended Breakout Flow" }
         ]
       },
       {
         id: "S5", num: "Setup #5 • Tier 2", cat: "flow", isPdfCore: true, pdfPage: "PDF P.10", badgeClass: "tag-flow",
         title: "Fakeout Setup + 4H Wick Fill",
         wr: "78% Win Rate",
-        hook: "Liquidity trap: price breaks out of S/R, fails to hold outside, slams back inside the range with a strong opposite body close, and fills the opposite side.",
-        pdfConditions: "Price fails to sustain a breakout and closes back inside the range with a strong body opposite to the breakout direction.",
-        pdfEntry: "Confirmed upon the strong opposite close back inside the range; execute on next candle BOPCL (bearish fakeout) or BOPCH (bullish fakeout).",
-        pdfSl: "Placed above the high of the fakeout sweep candle (shorts) or below the low of the fakeout sweep candle (longs).",
-        pdfNote: "PDF Clarification: Both the strong close back inside the range and the next-candle BOPCL/BOPCH break work together to confirm trapped breakout traders.",
-        chaituMrisk: "75% off on entry candle reflip; 100% cut if fakeout extreme breaks. Secure 90% at 25–30 pips / opposite range boundary; BE at +10–15 pips.",
+        hook: "Failed breakout liquidity trap: price breaks S/R, fails to hold outside, slams back inside the range with a strong opposite body close, and fills the opposite side.",
+        pdfConditions: "The 'Fakeout' is confirmed when a candle closes back inside the range with a strong body opposite the breakout direction.",
+        pdfEntry: "Written Rule: Used when price fails to sustain a breakout and closes back inside the range. Source Chart: Labels ENTRY BOPCL (bearish) / BOPCH (bullish).",
+        pdfSl: "Placed above/below the high/low of the fakeout candle.",
+        pdfTarget: "No written target in PDF → resolved by Chaitu M.Risk layer below.",
+        pdfClar: "PDF Editorial Note: Chart labels ENTRY BOPCL while written rule describes the close back inside the range; no strong opposite body fails the setup.",
+        chaituMrisk: "75% off on entry candle reflip; 100% cut if fakeout sweep high/low breaks. Secure 90% at 25–30 pips / opposite range boundary; BE at +10–15p.",
         chaituWick: "15M/30M Fakeout + 4H Wick Fill: when a 4H candle leaves a 15–20+ pip unfilled wick on one side and sweeps the other side on 15M/30M, the reclaim fuels a full 4H wick fill.",
         skip: "SKIP if the candle closing back inside is a weak doji or lacks a strong opposite body.",
         charts: [
-          { file: "photo_9_2026-12-02_17-34-39.jpg", label: "Bearish Flow Fakeout Sell" },
-          { file: "photo_10_2026-12-02_17-34-39.jpg", label: "Bullish Flow Fakeout Buy" }
+          { file: "photo_4_2026-12-02_17-35-06.jpg", label: "PDF P.10: Fakeout Setup Diagram" },
+          { file: "photo_9_2026-12-02_17-34-39.jpg", label: "Chaitu: Fakeout Flow Example" }
         ]
       },
       {
         id: "S6", num: "Setup #6 • Tier 2", cat: "flow", isPdfCore: false, pdfPage: "PDF P.04 MTF", badgeClass: "tag-flow",
         title: "15M/30M Breakout / Pullback + 4H Wick & Flip",
         wr: "80% Win Rate",
-        hook: "Multi-Timeframe correlation: new 4H candle drops first to print a steep bottom wick, then flips in trend direction to fill the prior 4H candle's 15–20+ pip wick.",
-        pdfConditions: "Preceding 4H candle leaves an unfilled wick of 15–20 pips or more (PDF Page 04 Wick Fill Requirement) with 20–30+ pips Clean Range on 15M/30M.",
-        pdfEntry: "Wait for 4H steeper bottom wick to form → enter on 15M/30M candle flip (only when steep bottom wick gives wide room) or BOPCH (when wick is small).",
-        pdfSl: "Placed below the 15M/30M pullback swing low / 4H bottom wick.",
-        pdfNote: "Playbook Alignment: Expands on PDF Page 04's 15–20+ pip Wick Fill rule with Chaitu's Flip vs. BOPCH entry selection rule.",
-        chaituMrisk: "Cut 75% off if 15M/30M entry candle reflips bearish; full 100% cut on swing low break. TP 90% at 25–30p / 4H wick tip; BE at +10–15p.",
-        chaituWick: "Core 4H Wick Rule: 4H wicks fill the majority of the time during high-volume sessions—never short a 4H drop that hasn't formed a top wick first!",
-        skip: "SKIP Flip entries when the distance between the flip and previous candle high is too small—wait for BOPCH instead.",
+        hook: "Multi-Timeframe correlation: new 4H candle prints a steep opposite wick first, then flips in trend direction to fill the prior 4H candle's 15–20+ pip wick.",
+        pdfConditions: "Preceding 4H wick should ideally be 15–20 pips or more (PDF P.04 Wick Fill Requirement) with 20–30+ pips Clean Range on 15M/30M.",
+        pdfEntry: "Wait for 4H steeper bottom/top wick to form → enter on 15M/30M candle Flip (only if steep wick leaves wide room) or BOPCH/BOPCL (if wick is small).",
+        pdfSl: "Placed below the 15M/30M pullback swing low / 4H bottom wick (or above swing high / 4H top wick), visible in platform.",
+        pdfTarget: "Full fill of the prior 4H candle wick (Chaitu 90% secure at 25–30p).",
+        pdfClar: "PDF P.04 Editorial Note: Wick Fill (15–20+ pips) is stated in Technical Range Definitions; Chaitu's MTF correlation supplies the complete execution trigger.",
+        chaituMrisk: "Cut 75% off if 15M/30M entry candle reflips; full 100% cut on swing extreme break. Secure 90% at 25–30p / 4H wick tip; BE at +10–15p.",
+        chaituWick: "Core 4H Wick Rule: 4H wicks fill the majority of the time during London/NY volume—never short a 4H opening drop that hasn't printed a top wick first!",
+        skip: "SKIP Flip entries when the distance between the flip and previous candle high/low is too tight—use BOPCH/BOPCL instead.",
         charts: [
-          { file: "photo_1_2026-12-02_17-34-49.jpg", label: "Breakout Buy 3 (Wickfill)" },
-          { file: "photo_2_2026-12-02_17-34-49.jpg", label: "Breakout Sell 3 (Wickfill)" }
+          { file: "photo_1_2026-12-02_17-34-49.jpg", label: "Chaitu: Breakout Buy 3 (Wickfill)" },
+          { file: "photo_2_2026-12-02_17-34-49.jpg", label: "Chaitu: Breakout Sell 3 (Wickfill)" }
         ]
       },
       {
         id: "S7", num: "Setup #7 • Tier 3", cat: "adv", isPdfCore: true, pdfPage: "PDF P.08", badgeClass: "tag-adv",
-        title: "Impulse Entry (The Volume Play)",
+        title: "Impulse Buy / Sell (The Volume Play)",
         wr: "70–75% Win Rate",
-        hook: "High-speed session-open momentum play: enter LIVE as price breaks the previous candle high/low WITHOUT waiting for a candle close.",
-        pdfConditions: "Session Open momentum only (first 2 hours of London, NY, or NYSE Open). Requirement: Must have a 30+ pip Clean Range ahead and aligned 1H trend.",
-        pdfEntry: "Entered WITHOUT waiting for a candle close—execute as soon as the current candle breaks the high of the previous candle (BOPCH) or the body's high.",
-        pdfSl: "Placed strictly at the low (longs) or high (shorts) of the current impulsive candle.",
-        pdfNote: "PDF Clarification: Highest-speed setup in the manual; requires strict 30+ pip clean left traffic and zero left-side wick rejection walls.",
+        hook: "Capture session-open momentum LIVE as price breaks the previous candle high/body high WITHOUT waiting for a candle close.",
+        pdfConditions: "Context: Session Open momentum (first 2 hours of high-volume opens). Requirement: Must have a 30+ pip Clean Range ahead.",
+        pdfEntry: "Entered WITHOUT waiting for a candle close. Enter as soon as the current candle breaks the high of the previous candle (BOPCH) or the body's high.",
+        pdfSl: "Placed at the low/high of the current impulsive candle.",
+        pdfTarget: "No written target in PDF → resolved by Chaitu M.Risk layer below.",
+        pdfClar: "PDF Editorial Note: No 30+ pip clean range or no specified break fails the setup. Chart explicitly notes 'Candle not closed above resistance' prior to live BOPCH.",
         chaituMrisk: "Strict M.Risk: 75% off immediately on entry candle reflip; 100% cut on own candle low/high break. Secure 90% at 25–30p; BE at +10–15p.",
-        chaituWick: "Only execute Impulse entries when the current 4H candle has already set its opposite wick and is actively expanding into an unfilled 4H wick.",
+        chaituWick: "Only execute Impulse entries during active session-open volume when 1H is aligned and the current 4H candle has already set its opposite wick.",
         skip: "HARD BLOCK outside primary session opens, after dojis/two-sided wicks, or without a 30+ pip Clean Range.",
         charts: [
-          { file: "photo_3_2026-12-02_17-34-49.jpg", label: "Breakout Impulse Buy 5" },
-          { file: "photo_4_2026-12-02_17-34-49.jpg", label: "Breakout Impulse Sell 5" }
+          { file: "photo_5_2026-12-02_17-35-06.jpg", label: "PDF P.08: Impulse Buy Diagram" },
+          { file: "photo_2_2026-12-02_17-35-20.jpg", label: "Chaitu: Impulse Entry Example" }
         ]
       },
       {
         id: "S8", num: "Setup #8 • Tier 3", cat: "adv", isPdfCore: true, pdfPage: "PDF P.11", badgeClass: "tag-adv",
         title: "Counter Trend Setup (Structure Shift)",
         wr: "70% Win Rate",
-        hook: "Reversal scalp when an extended trend stalls at HTF S/R, forms internal Resistance & Support, and breaks back inside the range.",
-        pdfConditions: "Extended bullish/bearish move fails to sustain a breakout at major S/R, stalls with weakening bodies, and closes back inside the range with clean left traffic.",
-        pdfEntry: "Wait for internal R and S to form at the extreme → enter on next candle BOPCL below Support (Counter Sell) or BOPCH above Resistance (Counter Buy).",
-        pdfSl: "Placed above the lower-high / entry candle high (Counter Sell) or below higher-low / entry candle low (Counter Buy).",
-        pdfNote: "PDF Clarification: Page 11 notes the written text duplicated Fakeout, while the chart accurately shows waiting for internal Support/Resistance break (ENTRY BOPCL).",
-        chaituMrisk: "75% off on entry candle reflip; full 100% cut if own high/low breaks. Secure 90% quickly at 25–30 pips; move BE at +10–15 pips before main trend resumes.",
-        chaituWick: "Only take Counter Trend reversals when 4H has printed a massive rejection wick at HTF S/R and flipped against the prior trend.",
-        skip: "SKIP trying to pick the exact top/bottom wick before internal S & R forms and breaks.",
+        hook: "Reversal play after an extended move stalls at major S/R, forms internal Support & Resistance, and breaks back into the clean range.",
+        pdfConditions: "No separate conditions stated in written PDF; source chart shows resistance rejection, internal support formation, and clean range below.",
+        pdfEntry: "Written PDF duplicates Fakeout ('fails to sustain a breakout and closes back inside range'). Source Chart (P.11): Marks ENTRY BOPCL after breaking internal Support.",
+        pdfSl: "Not specified in written PDF rules; Source Chart marks STOPLOSS above the lower-high / breakout candle high.",
+        pdfTarget: "No written target in PDF → resolved by Chaitu M.Risk layer below.",
+        pdfClar: "PDF P.11 Editorial Note: Flags that written entry duplicated Fakeout; follow the original chart's internal S & R formation + BOPCL/BOPCH break.",
+        chaituMrisk: "75% off on entry candle reflip; full 100% cut if own high/low breaks. Secure 90% quickly at 25–30p; move BE at +10–15p before main trend resumes.",
+        chaituWick: "Only take Counter Trend reversals when 4H prints a strong rejection wick at HTF S/R and flips against the prior trend.",
+        skip: "SKIP trying to pick the exact top/bottom wick before internal S & R forms and breaks cleanly.",
         charts: [
-          { file: "photo_5_2026-12-02_17-34-49.jpg", label: "Bullish Flow Counter Sell" },
-          { file: "photo_6_2026-12-02_17-34-49.jpg", label: "Bearish Flow Counter Buy 1" }
+          { file: "photo_3_2026-12-02_17-35-06.jpg", label: "PDF P.11: Counter Trend Diagram" },
+          { file: "photo_5_2026-12-02_17-34-49.jpg", label: "Chaitu: Counter Flow Example" }
         ]
       }
     ];
@@ -708,17 +747,22 @@
       { id: "c2", title: "2. Red-Folder News Shield Clear ±15 Mins (PDF P.04)", sub: "Verify no high-impact USD/FOMC/CPI/NFP/ISM release within 15 minutes before or after." },
       { id: "c3", title: "3. 4H Macro Bias & 15–20+ Pip Wick Fuel (PDF P.04 + Chaitu)", sub: "Check 4H candle direction, unfilled 15–20+ pip wicks, and ensure new 4H candle isn't just forming its opening trap wick." },
       { id: "c4", title: "4. Avoid < 50-Pip 'Range of Death' (PDF P.04)", sub: "Confirm 1H supports direction and price is NOT trapped inside a tight choppy consolidation under 50 pips." },
-      { id: "c5", title: "5. Clean Range ≥ 20–30 Pips Verified on Left (PDF P.04)", sub: "Look left: confirm 20–30+ pips of unobstructed traffic (30+ pips for Impulse Buy)." },
+      { id: "c5", title: "5. Clean Range ≥ 20–30 Pips Verified on Left (PDF P.04)", sub: "Look left: confirm 20–30+ pips of unobstructed traffic (30+ pips required for Impulse Buy)." },
       { id: "c6", title: "6. Exact Playbook Setup Match (#1–#8)", sub: "Verify PDF verbatim conditions (≥70% body for Breakout, pause outside for A+, 10+ pip wick for Retest, or live break for Impulse)." },
       { id: "c7", title: "7. Visible Prop-Firm SL & Chaitu M.Risk Plan Set", sub: "Hard SL visible in platform (MGC ≤25 pts / MNQ ≤125 pts). Ready to cut 75% on reflip, BE at +10–15p, and secure 90% at 25–30p." }
     ];
 
-    // 4. Breaking News & Dec 3, 2026 IST Calendar
+    // 4. Breaking News & Dec 3, 2026 IST Calendar (with minute-of-day blackout windows)
+    const RED_FOLDER_WINDOWS = [
+      { name: "US Initial Jobless Claims", minuteIST: 19 * 60 + 0 },     // 7:00 PM IST (19:00)
+      { name: "ISM Services PMI & Nvidia Hearing", minuteIST: 20 * 60 + 30 } // 8:30 PM IST (20:30)
+    ];
+
     const NEWS_ITEMS = [
       {
         time: "07:00 PM IST (8:30 AM ET)", impact: "RED FOLDER • HIGH", cls: "red-folder", impCls: "imp-high",
         headline: "US Initial Jobless Claims & Continuing Claims",
-        detail: "Forecast: 188K–195K vs Previous: 189K (Continuing: 1,697K). First major labor read before Friday's November NFP report.",
+        detail: "Forecast: 188K–195K vs Previous: 189K (Continuing: 1,697K). Blackout Window: 6:45 PM – 7:15 PM IST.",
         bias: "Gold / MNQ Impact: Lower claims (<185K) lifts DXY (>105) & pressures XAUUSD toward $3,635 pivot; higher claims (>198K) fuels Gold push toward $3,703."
       },
       {
@@ -730,8 +774,8 @@
       {
         time: "08:30 PM IST (10:00 AM ET)", impact: "RED FOLDER • HIGH", cls: "red-folder", impCls: "imp-high",
         headline: "ISM Services PMI, Factory Orders & Nvidia CEO Senate Testimony",
-        detail: "ISM Services Consensus: 54.5 (Prices Paid Prev: 73.0) | Factory Orders: +0.4% vs +1.8% prev | Jensen Huang testifies before Senate Banking Committee.",
-        bias: "Gold / MNQ Impact: Double catalyst at 8:30 PM IST—expect sharp MNQ & Gold whipsaws. Enforce strict ±15m blackout (8:15–8:45 PM IST)."
+        detail: "ISM Services Consensus: 54.5 (Prices Paid Prev: 73.0) | Factory Orders: +0.4% vs +1.8% prev | Blackout Window: 8:15 PM – 8:45 PM IST.",
+        bias: "Gold / MNQ Impact: Double catalyst at 8:30 PM IST—expect sharp MNQ & Gold whipsaws. Enforce strict ±15m blackout."
       },
       {
         time: "LIVE MACRO DRIVER • XAUUSD", impact: "BREAKING BRIEF", cls: "amber-folder", impCls: "imp-med",
@@ -749,7 +793,7 @@
 
     // State Management
     const TODAY_KEY = new Date().toISOString().slice(0, 10);
-    let state = JSON.parse(localStorage.getItem('ftt_desk_state_v4') || 'null') || {
+    let state = JSON.parse(localStorage.getItem('ftt_desk_state_v5') || 'null') || {
       date: TODAY_KEY,
       isDst: false,
       losses: 0,
@@ -765,9 +809,9 @@
       state.sessionOpens = { asian: 0, london: 0, ny: 0, nyse: 0 };
       state.checks = { asian: {}, london: {}, ny: {}, nyse: {} };
     }
-    function saveState() { localStorage.setItem('ftt_desk_state_v4', JSON.stringify(state)); }
+    function saveState() { localStorage.setItem('ftt_desk_state_v5', JSON.stringify(state)); }
 
-    // Render Setup Cards with Separated PDF Rules + Chaitu M.Risk & 4H Wick Fill Badges
+    // Render Setup Cards
     function renderSetups(filter = 'all') {
       const container = document.getElementById('setupCardsContainer');
       let list = SETUPS_DATA;
@@ -778,8 +822,8 @@
         <article class="setup-card">
           <div class="setup-header">
             <div>
-              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">
-                <span class="setup-num ${s.badgeClass}" style="margin-bottom:0;">${s.num}</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                <span class="setup-num ${s.badgeClass}">${s.num}</span>
                 <span class="badge-pdf">${s.pdfPage}</span>
               </div>
               <div class="setup-title">${s.title}</div>
@@ -800,7 +844,8 @@
                 <div class="rule-row"><span class="rule-label lbl-ctx">Conditions Required</span>${s.pdfConditions}</div>
                 <div class="rule-row"><span class="rule-label lbl-ent">Entry Trigger</span>${s.pdfEntry}</div>
                 <div class="rule-row"><span class="rule-label lbl-sl">Stop-Loss Logic (Visible in Platform)</span>${s.pdfSl}</div>
-                <div class="rule-row"><span class="rule-label lbl-note">Editorial Clarification</span>${s.pdfNote}</div>
+                <div class="rule-row"><span class="rule-label lbl-tgt">Target Logic (PDF Source)</span>${s.pdfTarget}</div>
+                <div class="rule-row"><span class="rule-label lbl-clar">⚠️ Clarification / Editorial Note</span>${s.pdfClar}</div>
               </div>
             </div>
 
@@ -809,8 +854,8 @@
               <div class="block-head">
                 <span class="block-title" style="color:var(--amber);">⚡ CHAITU FTT EXECUTION ENHANCEMENTS</span>
                 <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                  <span class="badge-chaitu">M.RISK</span>
-                  <span class="badge-wick">4H WICK FILL</span>
+                  <span class="badge-chaitu">⚡ CHAITU M.RISK</span>
+                  <span class="badge-wick">🕯️ 4H WICK FILL</span>
                 </div>
               </div>
               <div class="chip-row">
@@ -818,14 +863,15 @@
                 <span class="mini-chip">🛑 Own Break: 100% Cut</span>
                 <span class="mini-chip">🎯 TP: 90% @ 25–30p</span>
                 <span class="mini-chip">🛡️ BE: +10–15p</span>
+                <span class="mini-chip">🏃 10% Runner</span>
               </div>
               <div class="chaitu-grid">
                 <div class="chaitu-row">
-                  <span class="rule-label" style="color:var(--amber);">⚡ Chaitu M.Risk, TP & BE Management</span>
+                  <span class="rule-label" style="color:var(--amber);">⚡ Chaitu M.Risk, TP &amp; BE Management</span>
                   ${s.chaituMrisk}
                 </div>
                 <div class="chaitu-row wick-row">
-                  <span class="rule-label" style="color:var(--cyan);">🕯️ 4H Wick Fill & HTF Correlation Rule</span>
+                  <span class="rule-label" style="color:var(--cyan);">🕯️ 4H Wick Fill &amp; HTF Correlation Rule</span>
                   ${s.chaituWick}
                 </div>
               </div>
@@ -834,7 +880,7 @@
             <div class="skip-box"><strong>🚫 Suppression / Failure Check:</strong> ${s.skip}</div>
 
             <div class="chart-pair-box">
-              <div class="chart-pair-label"><span>📸 Original Chaitu Reference Charts</span><span>Tap to Zoom 🔍</span></div>
+              <div class="chart-pair-label"><span>📸 Verified Original Playbook &amp; Chaitu Charts</span><span>Tap to Zoom 🔍</span></div>
               <div class="chart-pair">
                 ${s.charts.map(c => {
                   const idx = ALL_57_CHARTS.indexOf(c.file);
@@ -856,6 +902,11 @@
       document.querySelectorAll('.filter-row .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       renderSetups(cat);
+    }
+
+    function openSummaryGrid() {
+      const idx = ALL_57_CHARTS.indexOf("photo_4_2026-12-02_17-35-20.jpg");
+      openLb(idx >= 0 ? idx : 40);
     }
 
     // Render All 57 Charts Archive
@@ -896,6 +947,11 @@
       `).join('');
 
       const curChecks = state.checks[state.activeSession] || {};
+      const doneCount = CHECKLIST_TEMPLATE.filter(item => !!curChecks[item.id]).length;
+      const pct = Math.round((doneCount / CHECKLIST_TEMPLATE.length) * 100);
+      document.getElementById('readinessLabel').innerText = `Execution Clearance: ${doneCount}/${CHECKLIST_TEMPLATE.length} (${pct}%)`;
+      document.getElementById('readinessFill').style.width = `${pct}%`;
+
       const listEl = document.getElementById('checklistItemsContainer');
       listEl.innerHTML = CHECKLIST_TEMPLATE.map(item => {
         const checked = !!curChecks[item.id];
@@ -975,7 +1031,7 @@
     function stepLb(delta) { openLb(currentLbIdx + delta); }
     function closeLb() { document.getElementById('lightbox').style.display = 'none'; }
 
-    // Top Command Bar & Live IST Clock
+    // Top Command Bar, Live IST Clock & Active ±15m Red-Folder News Shield
     function toggleDst() {
       state.isDst = !state.isDst;
       saveState();
@@ -1004,9 +1060,7 @@
       document.getElementById('tradeCount').innerText = state.trades;
       document.getElementById('lossBox').className = state.losses >= 2 ? 'stat-box danger' : 'stat-box';
       document.getElementById('tradeBox').className = state.trades >= 2 ? 'stat-box danger' : 'stat-box';
-      if (state.losses >= 2) {
-        document.getElementById('botLiveMsg').innerHTML = '🛑 <strong>TWO-LOSS STOP TRIGGERED:</strong> Close charts for the day to protect capital.';
-      }
+      updateClockAndSession();
     }
 
     function updateClockAndSession() {
@@ -1032,6 +1086,43 @@
         box.className = 'stat-box closed';
         txt.innerText = 'Outside 2H Window';
         ico.innerText = '🟡';
+      }
+
+      // Live Red-Folder ±15m Blackout Check
+      const shield = document.getElementById('newsShieldBadge');
+      const botBar = document.getElementById('botBar');
+      const botMsg = document.getElementById('botLiveMsg');
+
+      let blackoutEv = null;
+      let upcomingEv = null;
+      for (const ev of RED_FOLDER_WINDOWS) {
+        const diff = ev.minuteIST - mins;
+        if (Math.abs(diff) <= 15) { blackoutEv = { ...ev, diff }; break; }
+        if (diff > 15 && diff <= 30) { upcomingEv = { ...ev, diff }; }
+      }
+
+      if (state.losses >= 2) {
+        botBar.className = 'bot-bar blackout';
+        shield.className = 'badge-shield-red';
+        shield.innerText = '🛑 LOCKED (2/2 LOSSES)';
+        botMsg.innerHTML = '🛑 <strong>TWO-LOSS STOP TRIGGERED (PDF P.13):</strong> Close charts for the day to prevent revenge trading.';
+      } else if (blackoutEv) {
+        botBar.className = 'bot-bar blackout';
+        shield.className = 'badge-shield-red';
+        shield.innerText = '🔴 BLACKOUT (±15m)';
+        botMsg.innerHTML = `🔴 <strong>RED-FOLDER BLACKOUT ACTIVE:</strong> ${blackoutEv.name} (${blackoutEv.diff >= 0 ? 'in ' + blackoutEv.diff + 'm' : Math.abs(blackoutEv.diff) + 'm ago'}). Stand down until ±15m clears!`;
+      } else if (upcomingEv) {
+        botBar.className = 'bot-bar';
+        shield.className = 'badge-shield-warn';
+        shield.innerText = `🟡 NEWS IN ${upcomingEv.diff}m`;
+        botMsg.innerHTML = `⚠️ <strong>Upcoming Red-Folder:</strong> ${upcomingEv.name} in ${upcomingEv.diff} mins. Tighten stops or stand down.`;
+      } else {
+        botBar.className = 'bot-bar';
+        shield.className = 'badge-shield-clear';
+        shield.innerText = '🟢 CLEAR';
+        botMsg.innerHTML = active
+          ? `🟢 <strong>${active.name} Prime 2H Window:</strong> Verify ≥20–30p Clean Range, visible SL, and exact Playbook match before clicking.`
+          : '🟡 <strong>Outside Prime 2H Window (PDF P.04):</strong> Wait for Asian (5:30 AM), London (1:30 PM), NY (5:30 PM), or NYSE (7:00 PM IST).';
       }
     }
 
@@ -1061,7 +1152,6 @@
     renderNews();
     calculateRisk();
     updateGuardrails();
-    updateClockAndSession();
     setInterval(updateClockAndSession, 1000);
   </script>
 </body>
